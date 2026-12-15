@@ -21,7 +21,7 @@ export const siteConfig = {
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "yogananth_intern@nammamovers.in",
   address:
     process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
-    "Plot 12, Sample Logistics Hub, Example Road, Bengaluru, Karnataka 560001 (Placeholder Address)",
+    "No. 42, 2nd Cross, Industrial Suburb, Yeshwanthpur, Bengaluru, Karnataka 560022",
   businessHours: "Mon â€“ Sun: 8:00 AM â€“ 9:00 PM",
   isContactPlaceholder: false,
   navigation: [
@@ -73,4 +73,5 @@ export function getWhatsAppHref(customMessage?: string): string {
   const msg = encodeURIComponent(customMessage || siteConfig.whatsappDefaultMessage);
   return `https://wa.me/${num}?text=${msg}`;
 }
+
 
