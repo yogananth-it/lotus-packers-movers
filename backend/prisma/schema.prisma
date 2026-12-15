@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Enquiry {
+  id          String   @id @default(uuid())
+  name        String
+  mobile      String
+  email       String
+  movingFrom  String   @map("moving_from")
+  movingTo    String   @map("moving_to")
+  service     String
+  movingDate  String?  @map("moving_date")
+  message     String?
+  status      String   @default("new")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("enquiries")
+}

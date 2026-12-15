@@ -1,0 +1,130 @@
+import type { Metadata } from "next";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { getTelHref, getWhatsAppHref, siteConfig } from "@/config/site";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
+
+export const metadata: Metadata = {
+  title: `Contact Us & Request Free Quote | ${siteConfig.brandName}`,
+  description:
+    "Contact Lotus Packers & Movers by phone, WhatsApp, email, or online enquiry form for household, office, and vehicle relocation quotes.",
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
+
+      <section className="bg-gradient-to-br from-[#0F2942] to-[#134E5E] py-14 text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
+            Speak With Our Team
+          </p>
+          <h1 className="mt-2 font-heading text-3xl font-extrabold sm:text-4xl">
+            Contact {siteConfig.brandName}
+          </h1>
+          <p className="mt-3 max-w-2xl text-base text-slate-200">
+            Request an estimate online, call our relocation desk, or message us on WhatsApp for a
+            quick moving consultation.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-12 sm:py-16">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="space-y-6 lg:col-span-4">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <h2 className="font-heading text-xl font-bold text-[#0F2942]">Direct Contact</h2>
+              <ul className="mt-5 space-y-4 text-sm text-slate-700">
+                <li className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#E11D48]" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-[#0F2942]">Phone</p>
+                    <a
+                      href={getTelHref()}
+                      data-track="phone_click"
+                      className="text-[#134E5E] hover:underline"
+                    >
+                      {siteConfig.phoneDisplay}
+                    </a>
+                    {siteConfig.isContactPlaceholder && (
+                      <p className="text-xs text-slate-500">Placeholder phone number</p>
+                    )}
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3">
+                  <MessageCircle
+                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-semibold text-[#0F2942]">WhatsApp</p>
+                    <a
+                      href={getWhatsAppHref()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track="whatsapp_click"
+                      className="text-emerald-700 hover:underline"
+                    >
+                      Chat on WhatsApp
+                    </a>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#E11D48]" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-[#0F2942]">Email</p>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="break-all text-[#134E5E] hover:underline"
+                    >
+                      {siteConfig.email}
+                    </a>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#E11D48]" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-[#0F2942]">Office Address</p>
+                    <p className="text-slate-600">{siteConfig.address}</p>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3">
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#134E5E]" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-[#0F2942]">Support Hours</p>
+                    <p className="text-slate-600">{siteConfig.businessHours}</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
+              <MapPin className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
+              <p className="mt-2 font-heading text-sm font-bold text-slate-700">
+                Google Map Embed Placeholder
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Insert your verified Google Maps iframe URL in `ContactPage` once your office
+                location pin is confirmed.
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <EnquiryForm
+              compact
+              sourcePage="/contact"
+              heading="Send Us Your Relocation Enquiry"
+              subheading="Complete all required details and our moving coordinator will reach out promptly."
+            />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
