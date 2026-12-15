@@ -1,4 +1,4 @@
-export interface SampleReview {
+﻿export interface SampleReview {
   id: string;
   customerName: string;
   route: string;
@@ -11,19 +11,19 @@ export const siteConfig = {
   brandName: "Lotus Packers & Movers",
   shortName: "Lotus Movers",
   tagline: "Safe, Reliable & Hassle-Free Relocations",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://lotuspackers-placeholder.example",
-  // PLACEHOLDER CONTACT DETAILS — replace via env or directly in siteConfig before launch
-  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+919800000000",
-  phoneDisplay: process.env.NEXT_PUBLIC_BUSINESS_PHONE_DISPLAY || "+91 98000 00000",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919800000000",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://lotus-packers-movers.vercel.app",
+  // PLACEHOLDER CONTACT DETAILS â€” replace via env or directly in siteConfig before launch
+  phone: process.env.NEXT_PUBLIC_BUSINESS_PHONE || "+918056551508",
+  phoneDisplay: process.env.NEXT_PUBLIC_BUSINESS_PHONE_DISPLAY || "+91 80565 51508",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918056551508",
   whatsappDefaultMessage:
     "Hello Lotus Packers & Movers, I would like to request a free moving quote.",
-  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "enquiry@lotuspackers-placeholder.example",
+  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "yogananth_intern@nammamovers.in",
   address:
     process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
     "Plot 12, Sample Logistics Hub, Example Road, Bengaluru, Karnataka 560001 (Placeholder Address)",
-  businessHours: "Mon – Sun: 8:00 AM – 9:00 PM",
-  isContactPlaceholder: !process.env.NEXT_PUBLIC_BUSINESS_PHONE,
+  businessHours: "Mon â€“ Sun: 8:00 AM â€“ 9:00 PM",
+  isContactPlaceholder: false,
   navigation: [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
@@ -32,7 +32,7 @@ export const siteConfig = {
     { label: "FAQ", href: "/faq" },
     { label: "Contact Us", href: "/contact" },
   ] as const,
-  // SAMPLE CONTENT ONLY — clearly labeled in the UI until replaced with verified customer reviews
+  // SAMPLE CONTENT ONLY â€” clearly labeled in the UI until replaced with verified customer reviews
   sampleReviews: [
     {
       id: "sample-1",
@@ -73,3 +73,4 @@ export function getWhatsAppHref(customMessage?: string): string {
   const msg = encodeURIComponent(customMessage || siteConfig.whatsappDefaultMessage);
   return `https://wa.me/${num}?text=${msg}`;
 }
+
