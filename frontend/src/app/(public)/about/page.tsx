@@ -43,15 +43,15 @@ export default function AboutPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
 
-      <section className="bg-gradient-to-br from-[#0F2942] to-[#134E5E] py-14 text-white sm:py-16">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71] sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             About {siteConfig.brandName}
           </p>
           <h1 className="mt-2 max-w-3xl font-heading text-3xl font-extrabold sm:text-4xl">
             Reliable Packing &amp; Moving Built Around Care and Accountability
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
             Lotus Packers &amp; Movers helps families, working professionals, and businesses
             relocate smoothly across neighborhoods and across India—combining sturdy multi-layer
             packing with responsive coordination.
@@ -62,7 +62,7 @@ export default function AboutPage() {
       <section className="py-14 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-4 lg:col-span-7">
-            <h2 className="font-heading text-2xl font-bold text-[#0F2942]">
+            <h2 className="font-heading text-2xl font-bold text-[#0B2D71]">
               Why Relocations Feel Stressful—And How We Fix It
             </h2>
             <p className="text-base leading-relaxed text-slate-600">
@@ -78,15 +78,15 @@ export default function AboutPage() {
             </p>
             <ul className="space-y-2.5 pt-2 text-sm text-slate-700">
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#134E5E]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0052CC]" aria-hidden="true" />
                 Household, office, local, intercity, and vehicle relocation under one roof
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#134E5E]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0052CC]" aria-hidden="true" />
                 Dedicated focus across Bangalore, Chennai, Hyderabad, Coimbatore &amp; pan-India lanes
               </li>
               <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#134E5E]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0052CC]" aria-hidden="true" />
                 Upfront itemized quotations with clear move-day schedules
               </li>
             </ul>
@@ -98,10 +98,10 @@ export default function AboutPage() {
               return (
                 <div
                   key={v.title}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-5"
+                  className="rounded-xl border border-[#CFE0FC] bg-[#E8F1FF]/60 p-5"
                 >
-                  <Icon className="h-6 w-6 text-[#E11D48]" aria-hidden="true" />
-                  <h3 className="mt-3 font-heading text-base font-bold text-[#0F2942]">
+                  <Icon className="h-6 w-6 text-[#0052CC]" aria-hidden="true" />
+                  <h3 className="mt-3 font-heading text-base font-bold text-[#0B2D71]">
                     {v.title}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{v.description}</p>
@@ -112,26 +112,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200 bg-slate-50 py-12">
+      <section className="border-t border-[#CFE0FC] bg-[#E8F1FF] py-12">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
-            <h2 className="font-heading text-xl font-bold text-[#0F2942]">
+            <h2 className="font-heading text-xl font-bold text-[#0B2D71]">
               Explore Our Services &amp; City Coverage
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-[#0B2D71]/80">
               See detailed checklists for every moving service or check local areas we cover.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/services"
-              className="rounded-lg border border-[#0F2942] px-4 py-2 text-sm font-semibold text-[#0F2942] hover:bg-[#0F2942] hover:text-white"
+              className="rounded-full bg-[#0052CC] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0041A3]"
             >
               All Services
             </Link>
             <Link
               href="/locations"
-              className="rounded-lg border border-[#134E5E] px-4 py-2 text-sm font-semibold text-[#134E5E] hover:bg-[#134E5E] hover:text-white"
+              className="rounded-full border border-[#0B2D71] bg-white px-5 py-2 text-sm font-semibold text-[#0B2D71] hover:bg-[#0B2D71] hover:text-white"
             >
               Service Locations
             </Link>

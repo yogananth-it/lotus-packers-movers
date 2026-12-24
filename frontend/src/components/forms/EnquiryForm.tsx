@@ -3,9 +3,20 @@
 import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { CheckCircle2, Loader2, Lock, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Home,
+  Loader2,
+  Lock,
+  MapPin,
+  Package,
+  ShieldCheck,
+} from "lucide-react";
 import { services } from "@/data/services";
 import { enquirySchema } from "@/lib/validation";
+import { LocationAutocompleteInput } from "@/components/forms/LocationAutocompleteInput";
 
 interface EnquiryFormProps {
   defaultService?: string;
@@ -15,6 +26,7 @@ interface EnquiryFormProps {
   sourcePage?: string;
   id?: string;
   compact?: boolean;
+  variant?: "bar" | "card";
 }
 
 type FieldErrors = Partial<
@@ -39,6 +51,7 @@ export function EnquiryForm({
   sourcePage,
   id = "quote-form",
   compact = false,
+  variant = "card",
 }: EnquiryFormProps) {
   const router = useRouter();
   const baseId = useId();
@@ -116,7 +129,7 @@ export function EnquiryForm({
 
       if (response.status === 404) {
         setPreviewNotice(
-          "All form fields passed client-side validation. Backend API persistence (/api/enquiries) will be wired in Phase 3."
+          "All form fields passed client-side validation. Backend API persistence (/api/enquiries) is not available on this host."
         );
         return;
       }
@@ -135,31 +148,45 @@ export function EnquiryForm({
       params.set("service", parsed.data.service);
       router.push(`/thank-you?${params.toString()}`);
     } catch {
-      setSubmitError("Network error while submitting your enquiry. Please check your connection or call us directly.");
+      setSubmitError(
+        "Network error while submitting your enquiry. Please check your connection or call us directly."
+      );
     } finally {
       setIsSubmitting(false);
     }
   }
 
+  const isBar = variant === "bar";
+
   return (
     <section
       id={id}
       aria-labelledby={`${baseId}-heading`}
-      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-lg sm:p-7"
+      className={`scroll-mt-24 rounded-2xl border border-[#CFE0FC] bg-white ${
+        isBar
+          ? "p-4 shadow-[0_14px_40px_rgba(11,45,113,0.12)] sm:p-6"
+          : "p-5 shadow-lg sm:p-7"
+      }`}
     >
-      <div className="mb-5">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-[#E11D48]">
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          No-Obligation Estimate
+      {!isBar ? (
+        <div className="mb-5">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F1FF] px-3 py-1 text-xs font-semibold text-[#0052CC]">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            No-Obligation Estimate
+          </div>
+          <h2
+            id={`${baseId}-heading`}
+            className="mt-2 font-heading text-xl font-bold text-[#0B2D71] sm:text-2xl"
+          >
+            {heading}
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">{subheading}</p>
         </div>
-        <h2
-          id={`${baseId}-heading`}
-          className="mt-2 font-heading text-xl font-bold text-[#0F2942] sm:text-2xl"
-        >
-          {heading}
-        </h2>
-        <p className="mt-1 text-sm text-slate-600">{subheading}</p>
-      </div>
+      ) : (
+        <div className="sr-only">
+          <h2 id={`${baseId}-heading`}>{heading}</h2>
+        </div>
+      )}
 
       {submitError && (
         <div
@@ -173,16 +200,16 @@ export function EnquiryForm({
       {previewNotice && (
         <div
           role="status"
-          className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
+          className="mb-4 rounded-lg border border-[#BFD7FF] bg-[#E8F1FF] p-4 text-sm text-[#0B2D71]"
         >
           <div className="flex items-start gap-2.5">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]" aria-hidden="true" />
             <div>
-              <p className="font-semibold">Frontend Validation Passed (Phase 2 Preview)</p>
-              <p className="mt-0.5 text-emerald-800">{previewNotice}</p>
+              <p className="font-semibold">Frontend Validation Passed</p>
+              <p className="mt-0.5 text-[#0B2D71]/85">{previewNotice}</p>
               <Link
                 href="/thank-you?preview=1"
-                className="mt-2 inline-block font-semibold text-[#0F2942] underline"
+                className="mt-2 inline-block font-semibold text-[#0052CC] underline"
               >
                 Preview Thank-You Page &rarr;
               </Link>
@@ -206,83 +233,111 @@ export function EnquiryForm({
           />
         </div>
 
-        <div className={`grid gap-4 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-4"}`}>
+        {/* Row 1: Route, Date & Service */}
+        <div
+          className={`grid gap-3.5 ${
+            compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
           <div>
-            <label htmlFor={`${baseId}-name`} className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
-              Customer Name <span className="text-[#E11D48]">*</span>
+            <label
+              htmlFor={`${baseId}-from`}
+              className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2D71]"
+            >
+              <Home className="h-3.5 w-3.5 text-[#0052CC]" aria-hidden="true" />
+              <span>
+                Moving From <span className="text-[#0052CC]">*</span>
+              </span>
             </label>
-            <input
-              id={`${baseId}-name`}
-              name="name"
-              type="text"
+            <LocationAutocompleteInput
+              id={`${baseId}-from`}
+              name="movingFrom"
               required
-              autoComplete="name"
-              placeholder="Your full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? `${baseId}-name-err` : undefined}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15"
+              placeholder="City or town (e.g. Kangayam)"
+              value={movingFrom}
+              onChange={(val) => {
+                setMovingFrom(val);
+                if (errors.movingFrom) {
+                  setErrors((prev) => ({ ...prev, movingFrom: undefined }));
+                }
+              }}
+              ariaInvalid={Boolean(errors.movingFrom)}
+              ariaDescribedBy={errors.movingFrom ? `${baseId}-from-err` : undefined}
             />
-            {errors.name && (
-              <p id={`${baseId}-name-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
-                {errors.name}
+            {errors.movingFrom && (
+              <p id={`${baseId}-from-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
+                {errors.movingFrom}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor={`${baseId}-mobile`} className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
-              Mobile Number <span className="text-[#E11D48]">*</span>
+            <label
+              htmlFor={`${baseId}-to`}
+              className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2D71]"
+            >
+              <MapPin className="h-3.5 w-3.5 text-[#0052CC]" aria-hidden="true" />
+              <span>
+                Moving To <span className="text-[#0052CC]">*</span>
+              </span>
             </label>
-            <input
-              id={`${baseId}-mobile`}
-              name="mobile"
-              type="tel"
-              inputMode="tel"
+            <LocationAutocompleteInput
+              id={`${baseId}-to`}
+              name="movingTo"
               required
-              autoComplete="tel"
-              placeholder="10-digit mobile number"
-              value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
-              aria-invalid={Boolean(errors.mobile)}
-              aria-describedby={errors.mobile ? `${baseId}-mobile-err` : undefined}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15"
+              placeholder="Destination city or town"
+              value={movingTo}
+              onChange={(val) => {
+                setMovingTo(val);
+                if (errors.movingTo) {
+                  setErrors((prev) => ({ ...prev, movingTo: undefined }));
+                }
+              }}
+              ariaInvalid={Boolean(errors.movingTo)}
+              ariaDescribedBy={errors.movingTo ? `${baseId}-to-err` : undefined}
             />
-            {errors.mobile && (
-              <p id={`${baseId}-mobile-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
-                {errors.mobile}
+            {errors.movingTo && (
+              <p id={`${baseId}-to-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
+                {errors.movingTo}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor={`${baseId}-email`} className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
-              Email Address <span className="text-[#E11D48]">*</span>
+            <label
+              htmlFor={`${baseId}-date`}
+              className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2D71]"
+            >
+              <Calendar className="h-3.5 w-3.5 text-[#0052CC]" aria-hidden="true" />
+              <span>Moving Date</span>
             </label>
             <input
-              id={`${baseId}-email`}
-              name="email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? `${baseId}-email-err` : undefined}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15"
+              ref={dateInputRef}
+              id={`${baseId}-date`}
+              name="movingDate"
+              type="date"
+              value={movingDate}
+              onChange={(e) => setMovingDate(e.target.value)}
+              aria-invalid={Boolean(errors.movingDate)}
+              aria-describedby={errors.movingDate ? `${baseId}-date-err` : undefined}
+              className="mt-1.5 w-full rounded-lg border border-[#CFE0FC] bg-[#F6F9FF] px-3.5 py-2.5 text-sm text-[#0B2D71] focus:border-[#0052CC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]/15"
             />
-            {errors.email && (
-              <p id={`${baseId}-email-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
-                {errors.email}
+            {errors.movingDate && (
+              <p id={`${baseId}-date-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
+                {errors.movingDate}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor={`${baseId}-service`} className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
-              Service Required <span className="text-[#E11D48]">*</span>
+            <label
+              htmlFor={`${baseId}-service`}
+              className="flex items-center gap-1.5 text-xs font-semibold text-[#0B2D71]"
+            >
+              <Package className="h-3.5 w-3.5 text-[#0052CC]" aria-hidden="true" />
+              <span>
+                Service Required <span className="text-[#0052CC]">*</span>
+              </span>
             </label>
             <select
               id={`${baseId}-service`}
@@ -292,7 +347,7 @@ export function EnquiryForm({
               onChange={(e) => setService(e.target.value)}
               aria-invalid={Boolean(errors.service)}
               aria-describedby={errors.service ? `${baseId}-service-err` : undefined}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15"
+              className="mt-1.5 w-full rounded-lg border border-[#CFE0FC] bg-[#F6F9FF] px-3.5 py-2.5 text-sm text-[#0B2D71] focus:border-[#0052CC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]/15"
             >
               {services.map((s) => (
                 <option key={s.slug} value={s.name}>
@@ -306,77 +361,92 @@ export function EnquiryForm({
               </p>
             )}
           </div>
+        </div>
 
+        {/* Row 2: Contact Details & Message */}
+        <div
+          className={`grid gap-3.5 ${
+            compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-4"
+          }`}
+        >
           <div>
-            <label htmlFor={`${baseId}-from`} className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
-              Moving From <span className="text-[#E11D48]">*</span>
+            <label htmlFor={`${baseId}-name`} className="block text-xs font-semibold text-[#0B2D71]">
+              Customer Name <span className="text-[#0052CC]">*</span>
             </label>
             <input
-              id={`${baseId}-from`}
-              name="movingFrom"
+              id={`${baseId}-name`}
+              name="name"
               type="text"
               required
-              placeholder="City or locality"
-              value={movingFrom}
-              onChange={(e) => setMovingFrom(e.target.value)}
-              aria-invalid={Boolean(errors.movingFrom)}
-              aria-describedby={errors.movingFrom ? `${baseId}-from-err` : undefined}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15"
+              autoComplete="name"
+              placeholder="Your full name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? `${baseId}-name-err` : undefined}
+              className="mt-1.5 w-full rounded-lg border border-[#CFE0FC] bg-[#F6F9FF] px-3.5 py-2.5 text-sm text-[#0B2D71] placeholder:text-slate-400 focus:border-[#0052CC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]/15"
             />
-            {errors.movingFrom && (
-              <p id={`${baseId}-from-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
-                {errors.movingFrom}
+            {errors.name && (
+              <p id={`${baseId}-name-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
+                {errors.name}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor={`${baseId}-to`} className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
-              Moving To <span className="text-[#E11D48]">*</span>
+            <label htmlFor={`${baseId}-mobile`} className="block text-xs font-semibold text-[#0B2D71]">
+              Mobile Number <span className="text-[#0052CC]">*</span>
             </label>
             <input
-              id={`${baseId}-to`}
-              name="movingTo"
-              type="text"
+              id={`${baseId}-mobile`}
+              name="mobile"
+              type="tel"
+              inputMode="tel"
               required
-              placeholder="Destination city or locality"
-              value={movingTo}
-              onChange={(e) => setMovingTo(e.target.value)}
-              aria-invalid={Boolean(errors.movingTo)}
-              aria-describedby={errors.movingTo ? `${baseId}-to-err` : undefined}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15"
+              autoComplete="tel"
+              placeholder="10-digit mobile number"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              aria-invalid={Boolean(errors.mobile)}
+              aria-describedby={errors.mobile ? `${baseId}-mobile-err` : undefined}
+              className="mt-1.5 w-full rounded-lg border border-[#CFE0FC] bg-[#F6F9FF] px-3.5 py-2.5 text-sm text-[#0B2D71] placeholder:text-slate-400 focus:border-[#0052CC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]/15"
             />
-            {errors.movingTo && (
-              <p id={`${baseId}-to-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
-                {errors.movingTo}
+            {errors.mobile && (
+              <p id={`${baseId}-mobile-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
+                {errors.mobile}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor={`${baseId}-date`} className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
-              Moving Date
+            <label htmlFor={`${baseId}-email`} className="block text-xs font-semibold text-[#0B2D71]">
+              Email Address <span className="text-[#0052CC]">*</span>
             </label>
             <input
-              ref={dateInputRef}
-              id={`${baseId}-date`}
-              name="movingDate"
-              type="date"
-              value={movingDate}
-              onChange={(e) => setMovingDate(e.target.value)}
-              aria-invalid={Boolean(errors.movingDate)}
-              aria-describedby={errors.movingDate ? `${baseId}-date-err` : undefined}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15"
+              id={`${baseId}-email`}
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? `${baseId}-email-err` : undefined}
+              className="mt-1.5 w-full rounded-lg border border-[#CFE0FC] bg-[#F6F9FF] px-3.5 py-2.5 text-sm text-[#0B2D71] placeholder:text-slate-400 focus:border-[#0052CC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]/15"
             />
-            {errors.movingDate && (
-              <p id={`${baseId}-date-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
-                {errors.movingDate}
+            {errors.email && (
+              <p id={`${baseId}-email-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
+                {errors.email}
               </p>
             )}
           </div>
 
           <div>
-            <label htmlFor={`${baseId}-message`} className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            <label
+              htmlFor={`${baseId}-message`}
+              className="block text-xs font-semibold text-[#0B2D71]"
+            >
               Additional Message
             </label>
             <input
@@ -388,7 +458,7 @@ export function EnquiryForm({
               onChange={(e) => setMessage(e.target.value)}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? `${baseId}-msg-err` : undefined}
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#0F2942]/15"
+              className="mt-1.5 w-full rounded-lg border border-[#CFE0FC] bg-[#F6F9FF] px-3.5 py-2.5 text-sm text-[#0B2D71] placeholder:text-slate-400 focus:border-[#0052CC] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]/15"
             />
             {errors.message && (
               <p id={`${baseId}-msg-err`} role="alert" className="mt-1 text-xs font-medium text-red-600">
@@ -398,15 +468,15 @@ export function EnquiryForm({
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-          <p className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-            <Lock className="h-3.5 w-3.5 text-[#134E5E]" aria-hidden="true" />
+        <div className="flex flex-col gap-3 border-t border-[#E8F1FF] pt-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="inline-flex items-center gap-1.5 text-xs text-slate-600">
+            <Lock className="h-3.5 w-3.5 text-[#0052CC]" aria-hidden="true" />
             Your contact details are used strictly to prepare your moving quotation.
           </p>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#E11D48] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#BE123C] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0052CC] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0041A3] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
           >
             {isSubmitting ? (
               <>
@@ -414,7 +484,10 @@ export function EnquiryForm({
                 Submitting...
               </>
             ) : (
-              "Get Free Moving Quote"
+              <>
+                <span>Get a Quote</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </>
             )}
           </button>
         </div>

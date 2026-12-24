@@ -52,23 +52,23 @@ export default async function LocationDetailPage({
       />
 
       {/* 1. Hero section */}
-      <section className="bg-gradient-to-br from-[#0F2942] to-[#134E5E] py-12 text-white sm:py-16">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-12 text-[#0B2D71] sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-rose-200">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#CFE0FC] bg-white px-3 py-1 text-xs font-semibold text-[#0052CC]">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               {loc.city}, {loc.state}
             </div>
             <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl lg:text-5xl">
               Packers and Movers in {loc.city}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
               {loc.heroSubtitle}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="#quote-form"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#E11D48] px-6 py-3 text-sm font-semibold text-white hover:bg-[#BE123C]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0052CC] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0041A3]"
               >
                 Get Free Quote
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -76,9 +76,9 @@ export default async function LocationDetailPage({
               <a
                 href={getTelHref()}
                 data-track="phone_click"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-full border border-[#CFE0FC] bg-white px-6 py-3 text-sm font-semibold text-[#0B2D71] hover:border-[#0052CC]"
               >
-                <Phone className="h-4 w-4" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-[#0052CC]" aria-hidden="true" />
                 Call Now
               </a>
             </div>
@@ -100,7 +100,7 @@ export default async function LocationDetailPage({
       <section className="py-12 sm:py-14">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-4 lg:col-span-7">
-            <h2 className="font-heading text-2xl font-bold text-[#0F2942] sm:text-3xl">
+            <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
               Reliable Relocation Specialists in {loc.city}
             </h2>
             {loc.overviewParagraphs.map((para) => (
@@ -110,17 +110,17 @@ export default async function LocationDetailPage({
             ))}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:col-span-5">
-            <h3 className="flex items-center gap-2 font-heading text-lg font-bold text-[#0F2942]">
-              <Truck className="h-5 w-5 text-[#E11D48]" aria-hidden="true" />
+          <div className="rounded-2xl border border-[#CFE0FC] bg-[#E8F1FF]/60 p-6 lg:col-span-5">
+            <h3 className="flex items-center gap-2 font-heading text-lg font-bold text-[#0B2D71]">
+              <Truck className="h-5 w-5 text-[#0052CC]" aria-hidden="true" />
               Popular Intercity Routes from {loc.city}
             </h3>
-            <ul className="mt-4 divide-y divide-slate-200">
+            <ul className="mt-4 divide-y divide-[#CFE0FC]">
               {loc.popularRoutes.map((route) => (
                 <li key={route.to} className="py-3 first:pt-0 last:pb-0">
-                  <div className="flex items-center justify-between text-sm font-semibold text-[#0F2942]">
+                  <div className="flex items-center justify-between text-sm font-semibold text-[#0B2D71]">
                     <span>{route.to}</span>
-                    <span className="rounded bg-white px-2 py-0.5 text-xs text-[#134E5E] border border-slate-200">
+                    <span className="rounded border border-[#CFE0FC] bg-white px-2 py-0.5 text-xs text-[#0052CC]">
                       {route.typicalTransit}
                     </span>
                   </div>
@@ -133,12 +133,12 @@ export default async function LocationDetailPage({
       </section>
 
       {/* 4. Services available */}
-      <section className="bg-slate-50 py-12 sm:py-14">
+      <section className="bg-[#E8F1FF] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-bold text-[#0F2942] sm:text-3xl">
+          <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Moving Services Available in {loc.city}
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-[#0B2D71]/80">
             Select any service below to explore full packing specs and checklists.
           </p>
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -146,12 +146,12 @@ export default async function LocationDetailPage({
               <Link
                 key={s.slug}
                 href={`/services/${s.slug}`}
-                className="group rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-[#E11D48]"
+                className="group rounded-xl border border-[#CFE0FC] bg-white p-4 transition-colors hover:border-[#0052CC]"
               >
-                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-rose-50 text-[#E11D48]">
+                <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#E8F1FF] text-[#0052CC]">
                   <ServiceIcon slug={s.slug} className="h-4 w-4" />
                 </div>
-                <h3 className="mt-3 font-heading text-sm font-bold text-[#0F2942] group-hover:text-[#E11D48]">
+                <h3 className="mt-3 font-heading text-sm font-bold text-[#0B2D71] group-hover:text-[#0052CC]">
                   {s.name}
                 </h3>
                 <p className="mt-1 text-xs text-slate-500">{s.shortTitle}</p>
@@ -164,7 +164,7 @@ export default async function LocationDetailPage({
       {/* 5. Areas covered */}
       <section className="py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-bold text-[#0F2942] sm:text-3xl">
+          <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Areas Covered in {loc.city}
           </h2>
           <p className="mt-2 text-sm text-slate-600">
@@ -175,9 +175,9 @@ export default async function LocationDetailPage({
             {loc.areasCovered.map((area) => (
               <div
                 key={area}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-800"
+                className="flex items-center gap-2 rounded-lg border border-[#CFE0FC] bg-white px-4 py-3 text-sm font-medium text-[#0B2D71]"
               >
-                <MapPin className="h-4 w-4 shrink-0 text-[#134E5E]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 shrink-0 text-[#0052CC]" aria-hidden="true" />
                 <span>{area}</span>
               </div>
             ))}
@@ -186,23 +186,23 @@ export default async function LocationDetailPage({
       </section>
 
       {/* 6. Why choose Lotus */}
-      <section className="bg-slate-50 py-12 sm:py-14">
+      <section className="bg-[#E8F1FF] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-bold text-[#0F2942] sm:text-3xl">
+          <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Why Choose Lotus Packers &amp; Movers in {loc.city}
           </h2>
           <div className="mt-7 grid gap-5 sm:grid-cols-2">
             {loc.localConsiderations.map((item) => (
               <div
                 key={item.title}
-                className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-5"
+                className="flex items-start gap-3 rounded-xl border border-[#CFE0FC] bg-white p-5"
               >
                 <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#134E5E]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]"
                   aria-hidden="true"
                 />
                 <div>
-                  <h3 className="font-heading text-base font-bold text-[#0F2942]">{item.title}</h3>
+                  <h3 className="font-heading text-base font-bold text-[#0B2D71]">{item.title}</h3>
                   <p className="mt-1 text-sm text-slate-600">{item.description}</p>
                 </div>
               </div>
@@ -214,16 +214,16 @@ export default async function LocationDetailPage({
       {/* 7. Moving process */}
       <section className="py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-bold text-[#0F2942] sm:text-3xl">
+          <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             How Relocation Works in {loc.city}
           </h2>
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {loc.process.map((step) => (
-              <div key={step.step} className="rounded-xl border border-slate-200 bg-white p-5">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F2942] font-heading text-xs font-bold text-white">
+              <div key={step.step} className="rounded-xl border border-[#CFE0FC] bg-white p-5">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B2D71] font-heading text-xs font-bold text-white">
                   {step.step}
                 </span>
-                <h3 className="mt-3 font-heading text-base font-bold text-[#0F2942]">
+                <h3 className="mt-3 font-heading text-base font-bold text-[#0B2D71]">
                   {step.title}
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-600">{step.description}</p>
@@ -234,9 +234,9 @@ export default async function LocationDetailPage({
       </section>
 
       {/* 8. FAQs */}
-      <section className="bg-slate-50 py-12 sm:py-14">
+      <section className="bg-[#E8F1FF] py-12 sm:py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl font-bold text-[#0F2942] sm:text-3xl">
+          <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             {loc.city} Moving FAQs
           </h2>
           <div className="mt-6">

@@ -23,15 +23,15 @@ export default function FaqPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
 
-      <section className="bg-gradient-to-br from-[#0F2942] to-[#134E5E] py-14 text-white">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             Relocation Guide
           </p>
           <h1 className="mt-2 font-heading text-3xl font-extrabold sm:text-4xl">
             Frequently Asked Questions
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-slate-200">
+          <p className="mt-3 max-w-2xl text-base text-slate-600">
             Everything you need to know about booking, packing standards, transit timelines, and
             vehicle relocation.
           </p>
@@ -44,7 +44,7 @@ export default function FaqPage() {
             const items = allFaqs.filter((f) => f.category === category);
             return (
               <div key={category}>
-                <h2 className="mb-4 font-heading text-xl font-bold text-[#0F2942] sm:text-2xl">
+                <h2 className="mb-4 font-heading text-xl font-bold text-[#0B2D71] sm:text-2xl">
                   {category}
                 </h2>
                 <FaqAccordion items={items} />

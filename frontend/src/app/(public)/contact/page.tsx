@@ -15,15 +15,15 @@ export default function ContactPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
 
-      <section className="bg-gradient-to-br from-[#0F2942] to-[#134E5E] py-14 text-white">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             Speak With Our Team
           </p>
           <h1 className="mt-2 font-heading text-3xl font-extrabold sm:text-4xl">
             Contact {siteConfig.brandName}
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-slate-200">
+          <p className="mt-3 max-w-2xl text-base text-slate-600">
             Request an estimate online, call our relocation desk, or message us on WhatsApp for a
             quick moving consultation.
           </p>
@@ -33,17 +33,17 @@ export default function ContactPage() {
       <section className="py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-6 lg:col-span-4">
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <h2 className="font-heading text-xl font-bold text-[#0F2942]">Direct Contact</h2>
+            <div className="rounded-2xl border border-[#CFE0FC] bg-[#E8F1FF]/60 p-6">
+              <h2 className="font-heading text-xl font-bold text-[#0B2D71]">Direct Contact</h2>
               <ul className="mt-5 space-y-4 text-sm text-slate-700">
                 <li className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#E11D48]" aria-hidden="true" />
+                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-[#0F2942]">Phone</p>
+                    <p className="font-semibold text-[#0B2D71]">Phone</p>
                     <a
                       href={getTelHref()}
                       data-track="phone_click"
-                      className="text-[#134E5E] hover:underline"
+                      className="text-[#0052CC] hover:underline"
                     >
                       {siteConfig.phoneDisplay}
                     </a>
@@ -55,17 +55,17 @@ export default function ContactPage() {
 
                 <li className="flex items-start gap-3">
                   <MessageCircle
-                    className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]"
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="font-semibold text-[#0F2942]">WhatsApp</p>
+                    <p className="font-semibold text-[#0B2D71]">WhatsApp</p>
                     <a
                       href={getWhatsAppHref()}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-track="whatsapp_click"
-                      className="text-emerald-700 hover:underline"
+                      className="text-[#0052CC] hover:underline"
                     >
                       Chat on WhatsApp
                     </a>
@@ -73,12 +73,12 @@ export default function ContactPage() {
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#E11D48]" aria-hidden="true" />
+                  <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-[#0F2942]">Email</p>
+                    <p className="font-semibold text-[#0B2D71]">Email</p>
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="break-all text-[#134E5E] hover:underline"
+                      className="break-all text-[#0052CC] hover:underline"
                     >
                       {siteConfig.email}
                     </a>
@@ -86,29 +86,29 @@ export default function ContactPage() {
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#E11D48]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-[#0F2942]">Office Address</p>
+                    <p className="font-semibold text-[#0B2D71]">Office Address</p>
                     <p className="text-slate-600">{siteConfig.address}</p>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#134E5E]" aria-hidden="true" />
+                  <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-[#0F2942]">Support Hours</p>
+                    <p className="font-semibold text-[#0B2D71]">Support Hours</p>
                     <p className="text-slate-600">{siteConfig.businessHours}</p>
                   </div>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
-              <MapPin className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
-              <p className="mt-2 font-heading text-sm font-bold text-slate-700">
+            <div className="rounded-2xl border border-dashed border-[#CFE0FC] bg-[#E8F1FF]/40 p-6 text-center">
+              <MapPin className="mx-auto h-7 w-7 text-[#0052CC]" aria-hidden="true" />
+              <p className="mt-2 font-heading text-sm font-bold text-[#0B2D71]">
                 Google Map Embed Placeholder
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-600">
                 Insert your verified Google Maps iframe URL in `ContactPage` once your office
                 location pin is confirmed.
               </p>

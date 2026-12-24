@@ -17,15 +17,15 @@ export default function ServicesIndexPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services" }]} />
 
-      <section className="bg-gradient-to-br from-[#0F2942] to-[#134E5E] py-14 text-white">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-wider text-rose-300">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             End-to-End Relocation
           </p>
           <h1 className="mt-2 font-heading text-3xl font-extrabold sm:text-4xl">
             Our Packing &amp; Moving Services
           </h1>
-          <p className="mt-3 max-w-2xl text-base text-slate-200">
+          <p className="mt-3 max-w-2xl text-base text-slate-600">
             Choose a specialized relocation service below to view what is included, our step-by-step
             moving process, and request an instant quote.
           </p>
@@ -38,13 +38,13 @@ export default function ServicesIndexPage() {
             {services.map((service) => (
               <article
                 key={service.slug}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
               >
                 <div>
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-[#E11D48]">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F1FF] text-[#0052CC]">
                     <ServiceIcon slug={service.slug} className="h-5 w-5" />
                   </div>
-                  <h2 className="mt-4 font-heading text-xl font-bold text-[#0F2942]">
+                  <h2 className="mt-4 font-heading text-xl font-bold text-[#0B2D71]">
                     {service.name}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -52,17 +52,17 @@ export default function ServicesIndexPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                <div className="mt-6 flex items-center justify-between border-t border-[#E8F1FF] pt-4">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#134E5E] hover:text-[#E11D48]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2D71] hover:text-[#0052CC]"
                   >
                     Service Details
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
                     href={`/services/${service.slug}#quote-form`}
-                    className="rounded-lg bg-[#E11D48] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#BE123C]"
+                    className="rounded-full bg-[#0052CC] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0041A3]"
                   >
                     Get Quote
                   </Link>

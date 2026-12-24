@@ -25,7 +25,7 @@ const trustPillars = [
 
 export function TrustUspSection() {
   return (
-    <section className="border-y border-slate-200 bg-slate-50 py-12 sm:py-14">
+    <section className="border-y border-[#CFE0FC] bg-[#E8F1FF] py-12 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {trustPillars.map((item) => {
@@ -33,12 +33,12 @@ export function TrustUspSection() {
             return (
               <div
                 key={item.title}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+                className="rounded-xl border border-[#CFE0FC] bg-white p-5 shadow-xs"
               >
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F2942]/5 text-[#134E5E]">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8F1FF] text-[#0052CC]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="mt-3 font-heading text-base font-bold text-[#0F2942]">
+                <h3 className="mt-3 font-heading text-base font-bold text-[#0B2D71]">
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.description}</p>

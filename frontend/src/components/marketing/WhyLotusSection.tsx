@@ -25,16 +25,16 @@ const reasons = [
 
 export function WhyLotusSection() {
   return (
-    <section className="bg-slate-50 py-14 sm:py-16">
+    <section className="bg-[#E8F1FF] py-14 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#E11D48]">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             Why Choose Us
           </p>
-          <h2 className="mt-2 font-heading text-2xl font-bold text-[#0F2942] sm:text-3xl">
+          <h2 className="mt-2 font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Why Choose Lotus Packers &amp; Movers
           </h2>
-          <p className="mt-2 text-base text-slate-600">
+          <p className="mt-2 text-base text-[#0B2D71]/80">
             Built around careful handling, punctual execution, and honest communication at every mile.
           </p>
         </div>
@@ -43,11 +43,11 @@ export function WhyLotusSection() {
           {reasons.map((reason) => (
             <div
               key={reason.title}
-              className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-white p-5"
+              className="flex items-start gap-3.5 rounded-xl border border-[#CFE0FC] bg-white p-5"
             >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#134E5E]" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]" aria-hidden="true" />
               <div>
-                <h3 className="font-heading text-base font-bold text-[#0F2942]">{reason.title}</h3>
+                <h3 className="font-heading text-base font-bold text-[#0B2D71]">{reason.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">{reason.description}</p>
               </div>
             </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { getTelHref, siteConfig } from "@/config/site";
 import { LotusLogo } from "@/components/ui/LotusLogo";
 
@@ -20,13 +20,16 @@ export function Header() {
       : "/contact#quote-form";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+    <header className="sticky top-0 z-40 border-b border-white/15 bg-[#0B2D71] text-white shadow-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 rounded-md">
-          <LotusLogo />
+        <Link
+          href="/"
+          className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8F1FF]"
+        >
+          <LotusLogo inverted />
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
           {siteConfig.navigation.map((item) => {
             const isActive =
               item.href === "/"
@@ -36,8 +39,10 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-[#0F2942] ${
-                  isActive ? "text-[#E11D48] font-semibold" : "text-slate-700"
+                className={`relative py-1.5 text-sm font-medium transition-colors hover:text-white ${
+                  isActive
+                    ? "font-semibold text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-[#0052CC]"
+                    : "text-[#E8F1FF]/90"
                 }`}
               >
                 {item.label}
@@ -46,20 +51,21 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-4">
           <a
             href={getTelHref()}
             data-track="phone_click"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-semibold text-[#0F2942] transition-colors hover:border-[#0F2942] hover:bg-slate-50"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#E8F1FF]"
           >
-            <Phone className="h-4 w-4 text-[#134E5E]" aria-hidden="true" />
-            <span>Call Now</span>
+            <Phone className="h-4 w-4 text-[#E8F1FF]" aria-hidden="true" />
+            <span>{siteConfig.phoneDisplay}</span>
           </a>
           <Link
             href={quoteHref}
-            className="inline-flex items-center justify-center rounded-lg bg-[#E11D48] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#BE123C]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#0052CC] px-5 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-white/20 transition-colors hover:bg-[#0041A3]"
           >
-            Get Free Quote
+            <span>Get a Quote</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
@@ -69,7 +75,7 @@ export function Header() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/10 p-2 text-white hover:bg-[#0052CC] lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -78,7 +84,7 @@ export function Header() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 lg:hidden"
+          className="border-t border-white/15 bg-[#0B2D71] px-4 pb-5 pt-3 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {siteConfig.navigation.map((item) => {
@@ -93,8 +99,8 @@ export function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-base font-medium ${
                     isActive
-                      ? "bg-rose-50 text-[#E11D48] font-semibold"
-                      : "text-slate-700 hover:bg-slate-50"
+                      ? "bg-[#0052CC] font-semibold text-white"
+                      : "text-[#E8F1FF] hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -102,21 +108,22 @@ export function Header() {
               );
             })}
           </nav>
-          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-4">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/15 pt-4">
             <a
               href={getTelHref()}
               data-track="phone_click"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-semibold text-[#0F2942]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-2.5 text-sm font-semibold text-white"
             >
-              <Phone className="h-4 w-4" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-[#E8F1FF]" aria-hidden="true" />
               Call Now
             </a>
             <Link
               href={quoteHref}
               onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center rounded-lg bg-[#E11D48] px-3 py-2.5 text-sm font-semibold text-white"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0052CC] px-3 py-2.5 text-sm font-semibold text-white"
             >
-              Get Free Quote
+              Get a Quote
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

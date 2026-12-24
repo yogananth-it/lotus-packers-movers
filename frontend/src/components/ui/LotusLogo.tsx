@@ -4,59 +4,67 @@ interface LotusLogoProps {
 }
 
 /**
- * Text-based lotus emblem placeholder designed for easy brand replacement.
+ * Lotus Packers & Movers emblem + wordmark in strictly blue & white palette.
  */
 export function LotusLogo({ inverted = false, compact = false }: LotusLogoProps) {
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <svg
-        width="34"
+        width="38"
         height="34"
-        viewBox="0 0 36 36"
+        viewBox="0 0 42 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect
-          width="36"
-          height="36"
-          rx="9"
-          fill={inverted ? "#1E3A5F" : "#0F2942"}
-        />
+        {/* Center petal */}
         <path
-          d="M18 7C15.5 11.5 14.5 15.8 18 22.5C21.5 15.8 20.5 11.5 18 7Z"
-          fill="#FB7185"
+          d="M21 4C17.6 10.5 16.5 17.5 21 26C25.5 17.5 24.4 10.5 21 4Z"
+          fill={inverted ? "#FFFFFF" : "#0052CC"}
         />
+        {/* Inner left petal */}
         <path
-          d="M18 22.5C13 20.5 9.8 17 8.5 12.5C12.8 13.5 15.8 16.5 18 22.5Z"
-          fill="#F43F5E"
+          d="M19.8 25.8C13.8 22 10.6 16.4 11.3 9.8C16 12.2 18.7 17.2 19.8 25.8Z"
+          fill={inverted ? "#E8F1FF" : "#0B2D71"}
         />
+        {/* Inner right petal */}
         <path
-          d="M18 22.5C23 20.5 26.2 17 27.5 12.5C23.2 13.5 20.2 16.5 18 22.5Z"
-          fill="#F43F5E"
+          d="M22.2 25.8C28.2 22 31.4 16.4 30.7 9.8C26 12.2 23.3 17.2 22.2 25.8Z"
+          fill={inverted ? "#E8F1FF" : "#0B2D71"}
         />
+        {/* Outer left petal */}
         <path
-          d="M10 24.5C12.6 26.2 15.2 27 18 27C20.8 27 23.4 26.2 26 24.5"
-          stroke="#FFFFFF"
-          strokeWidth="2"
+          d="M18.4 26.8C11 26 5.5 21.8 4 15.5C9.5 16.5 14.5 20.5 18.4 26.8Z"
+          fill={inverted ? "#BFD7FF" : "#7FB3FF"}
+        />
+        {/* Outer right petal */}
+        <path
+          d="M23.6 26.8C31 26 36.5 21.8 38 15.5C32.5 16.5 27.5 20.5 23.6 26.8Z"
+          fill={inverted ? "#BFD7FF" : "#7FB3FF"}
+        />
+        {/* Lotus base curve */}
+        <path
+          d="M11 29.5C14.2 31.2 17.5 32 21 32C24.5 32 27.8 31.2 31 29.5"
+          stroke={inverted ? "#FFFFFF" : "#0052CC"}
+          strokeWidth="2.2"
           strokeLinecap="round"
         />
       </svg>
-      <span className="flex flex-col leading-tight">
+      <span className="flex flex-col leading-none">
         <span
-          className={`font-heading font-bold tracking-tight ${
-            compact ? "text-base" : "text-base sm:text-lg"
-          } ${inverted ? "text-white" : "text-slate-900"}`}
+          className={`font-heading font-extrabold tracking-tight uppercase ${
+            compact ? "text-lg" : "text-lg sm:text-xl"
+          } ${inverted ? "text-white" : "text-[#0B2D71]"}`}
         >
-          Lotus Packers &amp; Movers
+          LOTUS
         </span>
         <span
-          className={`text-[11px] font-medium tracking-wide uppercase ${
-            inverted ? "text-slate-300" : "text-slate-500"
+          className={`mt-0.5 text-[10px] font-bold tracking-[0.14em] uppercase ${
+            inverted ? "text-[#E8F1FF]" : "text-[#0052CC]"
           }`}
         >
-          Safe &amp; Hassle-Free Moves
+          PACKERS &amp; MOVERS
         </span>
       </span>
     </span>
