@@ -244,40 +244,32 @@ export default function HomePage() {
 
       {/* 5. Bottom 3-Card Row: Locations | FAQ | Contact Us */}
       <section className="bg-white py-12 sm:py-16">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
           {/* Card 1: Service Across India */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-5 shadow-xs">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-6 shadow-xs">
             <a
               href={siteConfig.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Service Across India - View Lotus Packers & Movers on Google Maps"
-              className="group block"
+              aria-label="Service Across India - View Lotus Packers & Movers Locations on Google Maps"
+              className="flex flex-1 items-center justify-center transition-opacity hover:opacity-95"
             >
               <IndiaMapGraphic />
             </a>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-              <a
-                href={siteConfig.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#0052CC] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0041A3]"
-              >
-                <span>View Locations</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
+            <div className="mt-5">
               <Link
                 href="/locations"
-                className="text-xs font-semibold text-[#0B2D71] hover:text-[#0052CC] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0052CC] hover:underline"
               >
-                City Guides &rarr;
+                <span>City Guides</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           {/* Card 2: Frequently Asked Questions */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-6 shadow-xs">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-6 shadow-xs">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">
                 FAQ
@@ -316,7 +308,7 @@ export default function HomePage() {
           </div>
 
           {/* Card 3: Contact Us (without support-agent image) */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-[#E8F1FF] p-6 shadow-xs">
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-[#E8F1FF] p-6 shadow-xs">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">
                 Contact Us
