@@ -97,7 +97,17 @@ export function Footer() {
                     {siteConfig.email}
                   </a>
                 </p>
-                <p className="max-w-xs text-[11px] text-[#E8F1FF]/80">{siteConfig.address}</p>
+                <p className="max-w-xs text-[11px] text-[#E8F1FF]/80">
+                  <a
+                    href={siteConfig.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white hover:underline"
+                  >
+                    {siteConfig.address}
+                  </a>
+                </p>
+                <p className="text-[11px] text-[#E8F1FF]/75">{siteConfig.hours}</p>
               </div>
             </div>
 

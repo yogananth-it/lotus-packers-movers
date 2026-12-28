@@ -18,7 +18,7 @@ import { services } from "@/data/services";
 import { homepageFaqs } from "@/data/faqs";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { ServiceIcon } from "@/components/marketing/ServiceIcon";
-import { IndiaMapGraphic, MAJOR_INDIA_CITIES } from "@/components/marketing/IndiaMapGraphic";
+import { IndiaMapGraphic } from "@/components/marketing/IndiaMapGraphic";
 
 export const metadata: Metadata = {
   title: "Lotus Packers & Movers | Safe Household, Office & Vehicle Relocation",
@@ -246,50 +246,32 @@ export default function HomePage() {
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
           {/* Card 1: Service Across India */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-6 shadow-xs">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">
-                Our Locations
-              </p>
-              <h3 className="mt-1 font-heading text-lg font-bold text-[#0B2D71]">
-                Service Across India
-              </h3>
-              <p className="mt-1 text-xs text-slate-600">
-                From one city to another, dedicated crews are ready near you.
-              </p>
+          <div className="flex flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-5 shadow-xs">
+            <a
+              href={siteConfig.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Service Across India - View Lotus Packers & Movers on Google Maps"
+              className="group block"
+            >
+              <IndiaMapGraphic />
+            </a>
 
-              <div className="mt-4 flex items-center justify-between gap-3">
-                <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5">
-                  {MAJOR_INDIA_CITIES.map((city) => (
-                    <li key={city.name}>
-                      {city.slug ? (
-                        <Link
-                          href={`/locations/${city.slug}`}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B2D71] hover:text-[#0052CC]"
-                        >
-                          <MapPin className="h-3 w-3 shrink-0 text-[#0052CC]" aria-hidden="true" />
-                          <span>{city.name}</span>
-                        </Link>
-                      ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0B2D71]/85">
-                          <MapPin className="h-3 w-3 shrink-0 text-[#0052CC]" aria-hidden="true" />
-                          <span>{city.name}</span>
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-                <IndiaMapGraphic />
-              </div>
-            </div>
-
-            <div className="mt-5">
-              <Link
-                href="/locations"
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <a
+                href={siteConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0052CC] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0041A3]"
               >
                 <span>View Locations</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <Link
+                href="/locations"
+                className="text-xs font-semibold text-[#0B2D71] hover:text-[#0052CC] hover:underline"
+              >
+                City Guides &rarr;
               </Link>
             </div>
           </div>
@@ -361,7 +343,14 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-2.5 text-xs text-[#0B2D71]/85">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0052CC]" aria-hidden="true" />
-                  <span>{siteConfig.address}</span>
+                  <a
+                    href={siteConfig.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#0052CC] hover:underline"
+                  >
+                    {siteConfig.address}
+                  </a>
                 </li>
                 <li className="flex items-center gap-2.5 text-xs text-[#0B2D71]/85">
                   <Clock className="h-4 w-4 shrink-0 text-[#0052CC]" aria-hidden="true" />

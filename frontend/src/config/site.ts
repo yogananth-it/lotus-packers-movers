@@ -9,10 +9,12 @@
   whatsappDefaultMessage:
     "Hello Lotus Packers & Movers, I would like to request a free moving quote.",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "sunderm817@gmail.com",
+  googleMapsUrl: "https://maps.app.goo.gl/trNs8u6pCwc9uYnG7?g_st=ic",
   address:
     process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
-    "Old GST Rd, Ponnan Nagar, East Tambaram, Irumbuliyur, Chennai, Tambaram, Tamil Nadu 600059",
-  businessHours: "Mon - Sun: 8:00 AM - 9:00 PM",
+    "W473+9C7, Old GST Rd, Ponnan Nagar, East Tambaram, Irumbuliyur, Chennai, Tambaram, Tamil Nadu 600059",
+  hours: "Open 24 Hours (Mon–Sun)",
+  businessHours: "Open 24 Hours (Mon–Sun)",
   isContactPlaceholder: false,
   navigation: [
     { label: "Home", href: "/" },

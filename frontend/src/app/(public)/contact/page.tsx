@@ -89,7 +89,14 @@ export default function ContactPage() {
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-[#0B2D71]">Office Address</p>
-                    <p className="text-slate-600">{siteConfig.address}</p>
+                    <a
+                      href={siteConfig.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0052CC] hover:underline"
+                    >
+                      {siteConfig.address}
+                    </a>
                   </div>
                 </li>
 
@@ -97,21 +104,28 @@ export default function ContactPage() {
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#0052CC]" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-[#0B2D71]">Support Hours</p>
-                    <p className="text-slate-600">{siteConfig.businessHours}</p>
+                    <p className="text-slate-600">{siteConfig.hours}</p>
                   </div>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-dashed border-[#CFE0FC] bg-[#E8F1FF]/40 p-6 text-center">
+            <div className="rounded-2xl border border-[#CFE0FC] bg-[#E8F1FF] p-6 text-center">
               <MapPin className="mx-auto h-7 w-7 text-[#0052CC]" aria-hidden="true" />
               <p className="mt-2 font-heading text-sm font-bold text-[#0B2D71]">
-                Google Map Embed Placeholder
+                Find Us on Google Maps
               </p>
-              <p className="mt-1 text-xs text-slate-600">
-                Insert your verified Google Maps iframe URL in `ContactPage` once your office
-                location pin is confirmed.
+              <p className="mt-1 text-xs text-[#0B2D71]/80">
+                East Tambaram, Irumbuliyur, Chennai
               </p>
+              <a
+                href={siteConfig.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center justify-center rounded-full bg-[#0052CC] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0041A3]"
+              >
+                Open in Google Maps &rarr;
+              </a>
             </div>
           </div>
 
