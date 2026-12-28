@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, MapPin, Phone, ShieldCheck } from "lucide-react";
@@ -45,7 +46,7 @@ export default async function ServiceDetailPage({
 
   return (
     <>
-      {/* 2. Breadcrumb navigation (Header & Footer come from PublicLayout) */}
+      {/* 2. Breadcrumb navigation */}
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -56,8 +57,8 @@ export default async function ServiceDetailPage({
 
       {/* 3. Hero section */}
       <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-12 text-[#0B2D71] sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#CFE0FC] bg-white px-3 py-1 text-xs font-semibold text-[#0052CC]">
               <ServiceIcon slug={service.slug} className="h-3.5 w-3.5" />
               {service.shortTitle}
@@ -84,6 +85,19 @@ export default async function ServiceDetailPage({
                 <Phone className="h-4 w-4 text-[#0052CC]" aria-hidden="true" />
                 Call Now
               </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_40px_rgba(11,45,113,0.14)]">
+              <Image
+                src={service.image}
+                alt={service.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
             </div>
           </div>
         </div>

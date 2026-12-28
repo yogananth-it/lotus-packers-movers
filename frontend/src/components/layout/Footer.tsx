@@ -41,7 +41,7 @@ export function Footer() {
                   href="/services/household-shifting"
                   className="transition-colors hover:text-white hover:underline"
                 >
-                  Home Shifting
+                  House Shifting
                 </Link>
                 <span className="text-white/30" aria-hidden="true">
                   |
@@ -50,7 +50,7 @@ export function Footer() {
                   href="/services/office-relocation"
                   className="transition-colors hover:text-white hover:underline"
                 >
-                  Office Relocation
+                  Office Shifting
                 </Link>
                 <span className="text-white/30" aria-hidden="true">
                   |
@@ -59,7 +59,7 @@ export function Footer() {
                   href="/services/packing-unpacking"
                   className="transition-colors hover:text-white hover:underline"
                 >
-                  Packing &amp; Moving
+                  Packing &amp; Unpacking
                 </Link>
                 <span className="text-white/30" aria-hidden="true">
                   |
@@ -68,8 +68,36 @@ export function Footer() {
                   href="/services/vehicle-transportation"
                   className="transition-colors hover:text-white hover:underline"
                 >
-                  Vehicle Transport
+                  Vehicle Shifting
                 </Link>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
+                Contact
+              </h2>
+              <div className="mt-2 space-y-1 text-xs text-[#E8F1FF]/90">
+                <p>
+                  <a href={`tel:${siteConfig.phone}`} className="hover:text-white hover:underline">
+                    {siteConfig.phoneDisplay}
+                  </a>{" "}
+                  &bull;{" "}
+                  <a
+                    href={`https://wa.me/${siteConfig.whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white hover:underline"
+                  >
+                    WhatsApp
+                  </a>
+                </p>
+                <p>
+                  <a href={`mailto:${siteConfig.email}`} className="hover:text-white hover:underline">
+                    {siteConfig.email}
+                  </a>
+                </p>
+                <p className="max-w-xs text-[11px] text-[#E8F1FF]/80">{siteConfig.address}</p>
               </div>
             </div>
 

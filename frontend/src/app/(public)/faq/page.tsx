@@ -8,14 +8,14 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: `Frequently Asked Questions | ${siteConfig.brandName}`,
   description:
-    "Answers to common questions about moving quotations, packing materials, furniture disassembly, transit times, vehicle transport, and insurance.",
+    "Answers to common questions about moving pricing, house shifting, office relocation, car and bike transport, packing materials, and delivery timelines.",
 };
 
 const categories = [
   "Booking & Pricing",
-  "Packing & Safety",
-  "Transit & Vehicles",
-  "Corporate & Storage",
+  "City & Home Shifting",
+  "Packing & Office Moves",
+  "Vehicle & Intercity",
 ] as const;
 
 export default function FaqPage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/data/services";
@@ -9,7 +10,7 @@ import { FinalCtaSection } from "@/components/marketing/FinalCtaSection";
 export const metadata: Metadata = {
   title: "Packing & Moving Services | Lotus Packers & Movers",
   description:
-    "Explore all 10 relocation services: household shifting, office relocation, local moves, domestic & intercity shifting, car & bike transport, packing and loading.",
+    "Explore our 6 core relocation services: House Shifting, Office Shifting, Local Shifting, Intercity Shifting, Vehicle Shifting, and Packing & Unpacking.",
 };
 
 export default function ServicesIndexPage() {
@@ -38,34 +39,40 @@ export default function ServicesIndexPage() {
             {services.map((service) => (
               <article
                 key={service.slug}
-                className="flex flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-6 shadow-xs transition-shadow hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-[#CFE0FC] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0052CC] hover:shadow-md"
               >
-                <div>
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F1FF] text-[#0052CC]">
-                    <ServiceIcon slug={service.slug} className="h-5 w-5" />
-                  </div>
-                  <h2 className="mt-4 font-heading text-xl font-bold text-[#0B2D71]">
-                    {service.name}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {service.heroDescription}
-                  </p>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E8F1FF]">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#E8F1FF] pt-4">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2D71] hover:text-[#0052CC]"
-                  >
-                    Service Details
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    href={`/services/${service.slug}#quote-form`}
-                    className="rounded-full bg-[#0052CC] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0041A3]"
-                  >
-                    Get Quote
-                  </Link>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center gap-2.5">
+                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F1FF] text-[#0052CC]">
+                      <ServiceIcon slug={service.slug} className="h-5 w-5" />
+                    </div>
+                    <h2 className="font-heading text-xl font-bold text-[#0B2D71]">
+                      {service.name}
+                    </h2>
+                  </div>
+
+                  <div className="mt-4 flex flex-1 items-end justify-between gap-4">
+                    <p className="text-sm leading-relaxed text-slate-600">
+                      {service.heroDescription}
+                    </p>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0052CC] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#0041A3]"
+                    >
+                      <span>Get Quote</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}
