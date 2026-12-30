@@ -2,7 +2,11 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient as createServerSsrClient } from "@/utils/supabase/server";
-import { getSupabaseAdminClient, isAdminRole } from "@/lib/crmAuth";
+import {
+  getSupabaseAdminClient,
+  getSupabaseEnvConfig,
+  isAdminRole,
+} from "@/lib/crmAuth";
 
 const emailLoginSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address."),
@@ -10,26 +14,43 @@ const emailLoginSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  let body: { mode?: string; email?: string; password?: string };
   try {
-    const body = await request.json();
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      { error: "Invalid JSON request body." },
+      { status: 400 }
+    );
+  }
 
+  try {
     // Optional fallback Admin Passcode login
     if (body?.mode === "passcode") {
       const adminPass = process.env.ADMIN_PASSWORD;
-      if (!adminPass || body?.password !== adminPass) {
-        return NextResponse.json({ error: "Invalid admin passcode" }, { status: 401 });
+      if (!adminPass) {
+        return NextResponse.json(
+          { error: "ADMIN_PASSWORD is not configured on the server." },
+          { status: 500 }
+        );
       }
+      if (body?.password !== adminPass) {
+        return NextResponse.json({ error: "Invalid admin passcode." }, { status: 401 });
+      }
+      const actor = {
+        authenticated: true as const,
+        authMethod: "admin_password" as const,
+        id: null,
+        name: "Super Admin",
+        email: "admin@lotuspackers.local",
+        role: "Admin",
+        isAdmin: true,
+      };
       return NextResponse.json({
+        ok: true,
         success: true,
-        actor: {
-          authenticated: true,
-          authMethod: "admin_password",
-          id: null,
-          name: "Super Admin",
-          email: "admin@lotuspackers.local",
-          role: "Admin",
-          isAdmin: true,
-        },
+        user: actor,
+        actor,
       });
     }
 
@@ -41,10 +62,18 @@ export async function POST(request: Request) {
       );
     }
 
+    const envConfig = getSupabaseEnvConfig();
+    if (envConfig.missingError) {
+      return NextResponse.json({ error: envConfig.missingError }, { status: 500 });
+    }
+
     const supabaseAdmin = getSupabaseAdminClient();
     if (!supabaseAdmin) {
       return NextResponse.json(
-        { error: "Server Supabase configuration missing." },
+        {
+          error:
+            "Missing Supabase key environment variable (SUPABASE_SERVICE_ROLE_KEY, SUPABASE_SECRET_KEY, NEXT_PUBLIC_SUPABASE_ANON_KEY, or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY).",
+        },
         { status: 500 }
       );
     }
@@ -59,7 +88,7 @@ export async function POST(request: Request) {
 
     if (authError || !authData.user?.email) {
       return NextResponse.json(
-        { error: "Invalid email or password." },
+        { error: authError?.message || "Invalid email or password." },
         { status: 401 }
       );
     }
@@ -91,19 +120,27 @@ export async function POST(request: Request) {
       );
     }
 
+    const actor = {
+      authenticated: true as const,
+      authMethod: "supabase" as const,
+      id: crmUser.id,
+      name: crmUser.name,
+      email: crmUser.email,
+      role: crmUser.role,
+      isAdmin: isAdminRole(crmUser.role),
+    };
+
     return NextResponse.json({
+      ok: true,
       success: true,
-      actor: {
-        authenticated: true,
-        authMethod: "supabase",
-        id: crmUser.id,
-        name: crmUser.name,
-        email: crmUser.email,
-        role: crmUser.role,
-        isAdmin: isAdminRole(crmUser.role),
-      },
+      user: crmUser,
+      actor,
     });
-  } catch {
-    return NextResponse.json({ error: "Unable to process login request." }, { status: 400 });
+  } catch (err) {
+    const message =
+      err instanceof Error && err.message
+        ? err.message
+        : "Unexpected server error while signing in.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

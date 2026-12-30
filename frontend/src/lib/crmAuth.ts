@@ -27,16 +27,57 @@ export function isAdminRole(role?: string | null): boolean {
   return Boolean(role && role.trim().toLowerCase() === "admin");
 }
 
-export function getSupabaseAdminClient(): SupabaseClient | null {
-  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+export function getSupabaseEnvConfig(): {
+  url: string | null;
+  publicOrServerKey: string | null;
+  adminKey: string | null;
+  missingError: string | null;
+} {
+  const url =
+    process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || null;
+  const publicOrServerKey =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    null;
+  const adminKey =
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_SECRET_KEY ||
+    null;
 
-  if (!url || !serviceKey) {
+  if (!url) {
+    return {
+      url: null,
+      publicOrServerKey,
+      adminKey,
+      missingError:
+        "Missing Supabase URL environment variable (NEXT_PUBLIC_SUPABASE_URL or SUPABASE_URL).",
+    };
+  }
+
+  if (!publicOrServerKey) {
+    return {
+      url,
+      publicOrServerKey: null,
+      adminKey,
+      missingError:
+        "Missing Supabase key environment variable (NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, or SUPABASE_SERVICE_ROLE_KEY).",
+    };
+  }
+
+  return { url, publicOrServerKey, adminKey, missingError: null };
+}
+
+export function getSupabaseAdminClient(): SupabaseClient | null {
+  const { url, adminKey, publicOrServerKey } = getSupabaseEnvConfig();
+  const key = adminKey || publicOrServerKey;
+
+  if (!url || !key) {
     return null;
   }
 
-  return createSupabaseClient(url, serviceKey, {
+  return createSupabaseClient(url, key, {
     auth: {
       autoRefreshToken: false,
       persistSession: false,
@@ -66,12 +107,15 @@ export type ResolveActorResult =
  * 2) An optional fallback x-admin-password header matching ADMIN_PASSWORD (Admin role)
  */
 export async function resolveCrmActor(request: Request): Promise<ResolveActorResult> {
+  const envCheck = getSupabaseEnvConfig();
   const supabaseAdmin = getSupabaseAdminClient();
   if (!supabaseAdmin) {
     return {
       ok: false,
       status: 500,
-      error: "Server Supabase configuration missing (SUPABASE_SERVICE_ROLE_KEY / SUPABASE_SECRET_KEY).",
+      error:
+        envCheck.missingError ||
+        "Server Supabase configuration missing (SUPABASE_SERVICE_ROLE_KEY / SUPABASE_SECRET_KEY).",
     };
   }
 
