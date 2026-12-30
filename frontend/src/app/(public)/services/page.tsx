@@ -41,13 +41,13 @@ export default function ServicesIndexPage() {
                 key={service.slug}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#CFE0FC] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0052CC] hover:shadow-md"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E8F1FF]">
+                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-t-2xl bg-[#E8F1FF]">
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="h-full w-full object-cover object-[center_25%] transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
 

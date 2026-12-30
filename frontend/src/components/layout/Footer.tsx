@@ -1,166 +1,148 @@
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { getTelHref, getWhatsAppHref, siteConfig } from "@/config/site";
+import { services } from "@/data/services";
 import { LotusLogo } from "@/components/ui/LotusLogo";
 
 export function Footer() {
   return (
     <footer className="border-t border-white/15 bg-[#0B2D71] text-white pb-20 md:pb-0">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="shrink-0">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Column 1: Brand / Logo & Instagram */}
+          <div className="flex flex-col items-start">
             <LotusLogo inverted compact />
-          </div>
+            <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#E8F1FF]/85">
+              {siteConfig.tagline}. Trusted household, office, and vehicle relocation services
+              across Chennai, Bangalore, Hyderabad, Coimbatore &amp; pan-India.
+            </p>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:flex lg:items-start lg:gap-10">
-            <div>
-              <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
-                Quick Links
-              </h2>
-              <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#E8F1FF]/90">
-                {siteConfig.navigation.map((item, idx) => (
-                  <span key={item.href} className="inline-flex items-center gap-2.5">
-                    <Link href={item.href} className="transition-colors hover:text-white hover:underline">
-                      {item.label}
-                    </Link>
-                    {idx < siteConfig.navigation.length - 1 && (
-                      <span className="text-white/30" aria-hidden="true">
-                        |
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
-                Our Services
-              </h2>
-              <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#E8F1FF]/90">
-                <Link
-                  href="/services/household-shifting"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  House Shifting
-                </Link>
-                <span className="text-white/30" aria-hidden="true">
-                  |
-                </span>
-                <Link
-                  href="/services/office-relocation"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Office Shifting
-                </Link>
-                <span className="text-white/30" aria-hidden="true">
-                  |
-                </span>
-                <Link
-                  href="/services/packing-unpacking"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Packing &amp; Unpacking
-                </Link>
-                <span className="text-white/30" aria-hidden="true">
-                  |
-                </span>
-                <Link
-                  href="/services/vehicle-transportation"
-                  className="transition-colors hover:text-white hover:underline"
-                >
-                  Vehicle Shifting
-                </Link>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
-                Contact
-              </h2>
-              <div className="mt-2 space-y-1 text-xs text-[#E8F1FF]/90">
-                <p>
-                  <a href={`tel:${siteConfig.phone}`} className="hover:text-white hover:underline">
-                    {siteConfig.phoneDisplay}
-                  </a>{" "}
-                  &bull;{" "}
-                  <a
-                    href={`https://wa.me/${siteConfig.whatsappNumber}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white hover:underline"
-                  >
-                    WhatsApp
-                  </a>
-                </p>
-                <p>
-                  <a href={`mailto:${siteConfig.email}`} className="hover:text-white hover:underline">
-                    {siteConfig.email}
-                  </a>
-                </p>
-                <p className="max-w-xs text-[11px] text-[#E8F1FF]/80">
-                  <a
-                    href={siteConfig.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white hover:underline"
-                  >
-                    {siteConfig.address}
-                  </a>
-                </p>
-                <p className="text-[11px] text-[#E8F1FF]/75">{siteConfig.hours}</p>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
+            <div className="mt-5">
+              <p className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
                 Follow Us
-              </h2>
-              <div className="mt-2 flex items-center gap-2">
+              </p>
+              <div className="mt-2.5 flex items-center">
                 <a
-                  href="#top"
-                  aria-label="Lotus Packers & Movers Facebook"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0B2D71] transition-colors hover:bg-[#0052CC] hover:text-white"
+                  href={siteConfig.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Lotus Packers & Movers on Instagram"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0B2D71] shadow-xs transition-colors hover:bg-[#0052CC] hover:text-white"
                 >
-                  <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.7V22h3.4z" />
-                  </svg>
-                </a>
-                <a
-                  href="#top"
-                  aria-label="Lotus Packers & Movers Instagram"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0B2D71] transition-colors hover:bg-[#0052CC] hover:text-white"
-                >
-                  <svg className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg
+                    className="h-4 w-4 fill-none stroke-current"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
                     <rect x="3" y="3" width="18" height="18" rx="5" />
                     <circle cx="12" cy="12" r="4" />
                     <circle cx="17.5" cy="6.5" r="1" className="fill-current stroke-none" />
                   </svg>
                 </a>
-                <a
-                  href="#top"
-                  aria-label="Lotus Packers & Movers YouTube"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0B2D71] transition-colors hover:bg-[#0052CC] hover:text-white"
-                >
-                  <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.2 3.2L10 15.2z" />
-                  </svg>
-                </a>
-                <a
-                  href="#top"
-                  aria-label="Lotus Packers & Movers LinkedIn"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0B2D71] transition-colors hover:bg-[#0052CC] hover:text-white"
-                >
-                  <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M6.9 8.5H3.6V20h3.3V8.5zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.4c0-3.2-1.7-4.9-4.2-4.9-1.9 0-2.8 1-3.3 1.8V8.5H9.6V20h3.3v-6.1c0-1.6.3-3.1 2.2-3.1 1.9 0 2 1.8 2 3.2V20h3.3v-6.6z" />
-                  </svg>
-                </a>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-white/15 pt-4 text-xs text-[#E8F1FF]/85 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <p>&copy; 2026 {siteConfig.brandName}. All Rights Reserved.</p>
+          {/* Column 2: Quick Links */}
+          <div>
+            <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
+              Quick Links
+            </h2>
+            <ul className="mt-3 space-y-2 text-xs text-[#E8F1FF]/90">
+              {siteConfig.navigation.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="transition-colors hover:text-white hover:underline"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          {/* Column 3: Our Services (All 6 Services) */}
+          <div>
+            <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
+              Our Services
+            </h2>
+            <ul className="mt-3 space-y-2 text-xs text-[#E8F1FF]/90">
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="transition-colors hover:text-white hover:underline"
+                  >
+                    {service.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Contact (Exact Order with Icons) */}
+          <div>
+            <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-[#E8F1FF]">
+              Contact
+            </h2>
+            <ul className="mt-3 space-y-2.5 text-xs text-[#E8F1FF]/90">
+              <li>
+                <a
+                  href={getTelHref()}
+                  data-track="phone_click"
+                  className="flex items-start gap-2.5 transition-colors hover:text-white hover:underline"
+                >
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#9CC2FF]" aria-hidden="true" />
+                  <span>{siteConfig.phoneDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getWhatsAppHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="whatsapp_click"
+                  className="flex items-start gap-2.5 transition-colors hover:text-white hover:underline"
+                >
+                  <MessageCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#9CC2FF]"
+                    aria-hidden="true"
+                  />
+                  <span>WhatsApp</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="flex items-start gap-2.5 break-all transition-colors hover:text-white hover:underline"
+                >
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#9CC2FF]" aria-hidden="true" />
+                  <span>{siteConfig.email}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-2.5 transition-colors hover:text-white hover:underline"
+                >
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#9CC2FF]" aria-hidden="true" />
+                  <span>{siteConfig.shortAddress}</span>
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5 text-[#E8F1FF]/85">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#9CC2FF]" aria-hidden="true" />
+                <span>{siteConfig.hours}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-8 border-t border-white/15 pt-5 text-center text-xs text-[#E8F1FF]/80 sm:text-left">
+          <p>&copy; 2026 {siteConfig.brandName}. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

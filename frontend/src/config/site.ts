@@ -10,9 +10,12 @@
     "Hello Lotus Packers & Movers, I would like to request a free moving quote.",
   email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "sunderm817@gmail.com",
   googleMapsUrl: "https://maps.app.goo.gl/trNs8u6pCwc9uYnG7?g_st=ic",
-  address:
+  instagramUrl: "https://www.instagram.com/lotuspackersand?evlk=MXN3b3A5aThuNTV5bQ==",
+  address: (
     process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ||
-    "W473+9C7, Old GST Rd, Ponnan Nagar, East Tambaram, Irumbuliyur, Chennai, Tambaram, Tamil Nadu 600059",
+    "Ponnan Nagar, East Tambaram, Irumbuliyur, Chennai, Tambaram, Tamil Nadu 600059"
+  ).replace(/^W4[37][37]\+9C7,\s*Old GST Rd,\s*/i, ""),
+  shortAddress: "Chennai, Tambaram, Tamil Nadu 600059",
   hours: "Open 24 Hours (Mon–Sun)",
   businessHours: "Open 24 Hours (Mon–Sun)",
   isContactPlaceholder: false,
