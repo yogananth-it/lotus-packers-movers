@@ -35,42 +35,42 @@ export default function ServicesIndexPage() {
 
       <section className="py-8 md:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:gap-6">
             {services.map((service) => (
               <article
                 key={service.slug}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#CFE0FC] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0052CC] hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-xl border border-[#CFE0FC] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#0052CC] hover:shadow-md sm:rounded-2xl"
               >
-                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-t-2xl bg-[#E8F1FF]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#E8F1FF]">
                   <Image
                     src={service.image}
                     alt={service.imageAlt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="h-full w-full object-cover object-[center_25%] transition-transform duration-300 group-hover:scale-105"
+                    sizes="(max-width: 639px) 50vw, 33vw"
+                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-2.5">
-                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F1FF] text-[#0052CC]">
-                      <ServiceIcon slug={service.slug} className="h-5 w-5" />
+                <div className="flex flex-1 flex-col p-2.5 sm:p-4 lg:p-6">
+                  <div className="flex items-center gap-2 sm:gap-2.5">
+                    <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E8F1FF] text-[#0052CC] sm:h-10 sm:w-10 sm:rounded-xl">
+                      <ServiceIcon slug={service.slug} className="h-3.5 w-3.5 sm:h-5 sm:w-5" />
                     </div>
-                    <h2 className="font-heading text-xl font-bold text-[#0B2D71]">
+                    <h2 className="min-w-0 font-heading text-xs font-bold leading-tight text-[#0B2D71] sm:text-base lg:text-xl">
                       {service.name}
                     </h2>
                   </div>
 
-                  <div className="mt-4 flex flex-1 items-end justify-between gap-4">
-                    <p className="text-sm leading-relaxed text-slate-600">
+                  <div className="mt-2 flex flex-1 flex-col justify-between gap-2.5 sm:mt-4 sm:flex-row sm:items-end sm:gap-4">
+                    <p className="text-[11px] leading-relaxed text-slate-600 sm:text-sm">
                       {service.heroDescription}
                     </p>
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0052CC] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#0041A3]"
+                      className="inline-flex w-full shrink-0 items-center justify-center gap-1 rounded-full bg-[#0052CC] px-3 py-1.5 text-[11px] font-semibold text-white shadow-xs transition-colors hover:bg-[#0041A3] sm:w-auto sm:px-4 sm:py-2 sm:text-xs"
                     >
                       <span>Get Quote</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
