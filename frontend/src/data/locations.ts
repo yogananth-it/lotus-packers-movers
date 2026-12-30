@@ -409,6 +409,196 @@ export const locations: LocationItem[] = [
         "Looking for reliable packers and movers in Coimbatore? Explore household, office and relocation services with Lotus Packers & Movers.",
     },
   },
+  {
+    slug: "trichy",
+    city: "Trichy",
+    state: "Tamil Nadu",
+    heroSubtitle:
+      "Reliable home shifting, office moving, and vehicle transport across Tiruchirappalli neighborhoods, educational campuses, and Tamil Nadu & pan-India highways.",
+    overviewParagraphs: [
+      "Tiruchirappalli (Trichy) is one of Tamil Nadu's fastest-growing residential, educational, and industrial centers—from established localities like Thillai Nagar, Cantonment, and Woraiyur to major hubs around Srirangam, BHEL Township, and Thuvakudi. Lotus Packers & Movers provides trained crews who pack household items, appliances, and two-wheelers cleanly without rush.",
+      "Whether you are moving locally within Trichy or planning an intercity move from Trichy to Chennai, Bangalore, Coimbatore, Madurai, or Hyderabad, we deliver transparent estimates, multi-layer cushioning, and punctual door-to-door service.",
+    ],
+    areasCovered: [
+      "Thillai Nagar & Tennur",
+      "Srirangam & Thiruvanaikoil",
+      "Cantonment & Junction",
+      "Woraiyur & Puthur",
+      "KK Nagar & Sundar Nagar",
+      "Anna Nagar & Airport Road",
+      "Thuvakudi & BHEL Township",
+      "Golden Rock (Ponmalai)",
+      "Crawford & Edamalaipatti Pudur",
+      "Karumandapam & Mannarpuram",
+    ],
+    popularRoutes: [
+      { to: "Trichy to Chennai", typicalTransit: "1 Day", note: "Overnight & next-day NH-38 service" },
+      { to: "Trichy to Bangalore", typicalTransit: "1–2 Days", note: "Dedicated & shared container dispatches" },
+      { to: "Trichy to Coimbatore", typicalTransit: "1 Day", note: "Direct same-day / next-day corridor" },
+      { to: "Trichy to Hyderabad", typicalTransit: "2–3 Days", note: "Insured interstate relocation" },
+    ],
+    localConsiderations: [
+      {
+        title: "Heritage & Narrow-Street Maneuvering",
+        description:
+          "Compact closed pickup vehicles suited for Srirangam, Woraiyur, and older residential lanes alongside full highway trucks.",
+      },
+      {
+        title: "Campus & BHEL Staff Relocations",
+        description:
+          "Smooth shifting packages for NIT Trichy, BHEL, railway, and banking transfer schedules.",
+      },
+      {
+        title: "Moisture & Dust-Proof Wrapping",
+        description:
+          "Corrugated sheets and stretch film keep wooden furniture and electronics clean across long NH transit.",
+      },
+      {
+        title: "Direct Chennai & Bangalore Connections",
+        description:
+          "Scheduled trips linking central Tamil Nadu homes and two-wheelers to major metro corridors.",
+      },
+    ],
+    process: [
+      {
+        step: "01",
+        title: "Share Trichy Route Details",
+        description: "Confirm your Trichy pickup locality, drop city, home size, and target date.",
+      },
+      {
+        step: "02",
+        title: "Written Fixed Estimate",
+        description: "Get a clear, itemized quote covering packing materials, loading, and transit.",
+      },
+      {
+        step: "03",
+        title: "Careful Home Packing",
+        description: "Crew arrives with cartons and wraps to pack furniture, kitchenware, and appliances.",
+      },
+      {
+        step: "04",
+        title: "Doorstep Delivery",
+        description: "Safe unloading and placement at your destination address.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you handle local shifting across Srirangam, Thillai Nagar, and Thuvakudi?",
+        answer:
+          "Yes, our crews cover all major residential and institutional areas across Trichy including Srirangam, Thillai Nagar, Cantonment, KK Nagar, and Thuvakudi.",
+      },
+      {
+        question: "How long does shifting from Trichy to Chennai or Bangalore take?",
+        answer:
+          "Trichy to Chennai dedicated moves typically arrive the next day; Trichy to Bangalore takes 1 to 2 days depending on dedicated vs. shared carrier choice.",
+      },
+      {
+        question: "Can I ship only my bike or household cartons from Trichy?",
+        answer:
+          "Yes, we support both full home shifting and standalone two-wheeler or part-load carton transfers from Trichy.",
+      },
+    ],
+    seo: {
+      title: "Packers and Movers in Trichy | Lotus Packers & Movers",
+      description:
+        "Looking for reliable packers and movers in Trichy? Explore household, office, and vehicle relocation services across Tamil Nadu and India with Lotus Packers & Movers.",
+    },
+  },
+  {
+    slug: "andhra-pradesh",
+    city: "Andhra Pradesh",
+    state: "Andhra Pradesh",
+    heroSubtitle:
+      "Seamless house shifting, office relocation, and vehicle transport across Visakhapatnam, Vijayawada, Guntur, Tirupati, Nellore, and interstate corridors.",
+    overviewParagraphs: [
+      "Relocating across Andhra Pradesh spans bustling coastal cities like Visakhapatnam and Kakinada, commercial and capital corridors in Vijayawada–Amaravati and Guntur, and major residential and institutional hubs in Tirupati, Nellore, and Rajahmundry. Lotus Packers & Movers coordinates trained packing crews and weatherproof closed trucks across every key city in the state.",
+      "Whether you are planning an intra-state move within Andhra Pradesh or shifting between AP cities and Chennai, Hyderabad, or Bangalore, our team ensures multi-layer packing, clear transit updates, and complete door-to-door delivery.",
+    ],
+    areasCovered: [
+      "Visakhapatnam (Vizag)",
+      "Vijayawada & Amaravati",
+      "Guntur & Mangalagiri",
+      "Tirupati & Chittoor",
+      "Nellore & Gudur",
+      "Rajahmundry & Kakinada",
+      "Kurnool & Anantapur",
+      "Kadapa & Ongole",
+      "Eluru & Bhimavaram",
+      "Vizianagaram & Srikakulam",
+    ],
+    popularRoutes: [
+      { to: "Andhra Pradesh to Hyderabad", typicalTransit: "1–2 Days", note: "Daily highway corridor from Vijayawada, Guntur & Vizag" },
+      { to: "Andhra Pradesh to Chennai", typicalTransit: "1–2 Days", note: "Fast NH-16 link from Tirupati, Nellore & Vijayawada" },
+      { to: "Andhra Pradesh to Bangalore", typicalTransit: "1–2 Days", note: "Regular services from Tirupati, Anantapur & Vijayawada" },
+      { to: "Visakhapatnam to Vijayawada", typicalTransit: "1 Day", note: "Direct intra-state coastal transport" },
+    ],
+    localConsiderations: [
+      {
+        title: "Coastal Humidity & Monsoon Shielding",
+        description:
+          "Extra stretch-film sealing and moisture barriers for Visakhapatnam, Kakinada, and coastal AP moves.",
+      },
+      {
+        title: "Multi-City Highway Coverage",
+        description:
+          "Connected NH-16 and Rayalaseema transit routes covering Vizag, Vijayawada, Guntur, Nellore, and Tirupati.",
+      },
+      {
+        title: "Household + Vehicle Bundling",
+        description:
+          "Coordinate family car or two-wheeler shifting seamlessly alongside your household goods.",
+      },
+      {
+        title: "Scheduled Interstate Timelines",
+        description:
+          "Dedicated trucks and consolidated containers matched cleanly to your joining or handover date.",
+      },
+    ],
+    process: [
+      {
+        step: "01",
+        title: "Select Pickup & Drop City",
+        description: "Share your city in Andhra Pradesh, destination, home size, and moving date.",
+      },
+      {
+        step: "02",
+        title: "Customized Moving Plan",
+        description: "Receive a clear itemized estimate for full packing, loading, and carrier transit.",
+      },
+      {
+        step: "03",
+        title: "Protected Packing & Dispatch",
+        description: "Furniture, appliances, and fragile cartons are wrapped and sealed inside closed vehicles.",
+      },
+      {
+        step: "04",
+        title: "Door-to-Door Unloading",
+        description: "Timely delivery and placement in your new home or office.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Which cities in Andhra Pradesh do Lotus Packers & Movers cover?",
+        answer:
+          "We serve major cities across Andhra Pradesh including Visakhapatnam, Vijayawada, Guntur, Tirupati, Nellore, Rajahmundry, Kakinada, Kurnool, and Anantapur.",
+      },
+      {
+        question: "How long does moving between Andhra Pradesh and Chennai, Hyderabad, or Bangalore take?",
+        answer:
+          "Most moves from Tirupati, Nellore, or Vijayawada to Chennai, Hyderabad, or Bangalore take 1 to 2 days, while longer corridors such as Visakhapatnam take 2 to 3 days.",
+      },
+      {
+        question: "Can you shift both household items and a car or bike together?",
+        answer:
+          "Yes, we arrange combined household shifting and protected car/two-wheeler carrier dispatch anywhere across Andhra Pradesh and neighboring states.",
+      },
+    ],
+    seo: {
+      title: "Packers and Movers in Andhra Pradesh | Lotus Packers & Movers",
+      description:
+        "Looking for reliable packers and movers in Andhra Pradesh? Serving Visakhapatnam, Vijayawada, Guntur, Tirupati, Nellore & more with Lotus Packers & Movers.",
+    },
+  },
 ];
 
 export function getLocationBySlug(slug: string): LocationItem | undefined {

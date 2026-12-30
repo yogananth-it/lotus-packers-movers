@@ -8,7 +8,7 @@ import { FinalCtaSection } from "@/components/marketing/FinalCtaSection";
 export const metadata: Metadata = {
   title: "Service Locations | Lotus Packers & Movers",
   description:
-    "Explore Lotus Packers & Movers service locations including Bangalore, Chennai, Hyderabad, and Coimbatore for local and intercity relocations.",
+    "Explore Lotus Packers & Movers service locations including Bangalore, Chennai, Hyderabad, Coimbatore, Trichy, and Andhra Pradesh for local and intercity relocations.",
 };
 
 export default function LocationsIndexPage() {
@@ -16,7 +16,7 @@ export default function LocationsIndexPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Locations" }]} />
 
-      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71]">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-8 text-[#0B2D71] md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             Cities We Serve
@@ -31,7 +31,7 @@ export default function LocationsIndexPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16">
+      <section className="py-8 md:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
             {locations.map((loc) => (
@@ -71,7 +71,7 @@ export default function LocationsIndexPage() {
                     href={`/locations/${loc.slug}`}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2D71] hover:text-[#0052CC]"
                   >
-                    Explore {loc.city} Page
+                    Explore Packers and movers in {loc.city}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link

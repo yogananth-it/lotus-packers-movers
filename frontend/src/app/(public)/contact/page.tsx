@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
 
-      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71]">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-8 text-[#0B2D71] md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             Speak With Our Team
@@ -30,7 +30,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
+      <section className="py-8 md:py-10">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-6 lg:col-span-4">
             <div className="rounded-2xl border border-[#CFE0FC] bg-[#E8F1FF]/60 p-6">

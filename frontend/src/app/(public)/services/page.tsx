@@ -18,7 +18,7 @@ export default function ServicesIndexPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services" }]} />
 
-      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71]">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-8 text-[#0B2D71] md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             End-to-End Relocation
@@ -33,9 +33,9 @@ export default function ServicesIndexPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16">
+      <section className="py-8 md:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <article
                 key={service.slug}

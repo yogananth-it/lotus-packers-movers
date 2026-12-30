@@ -43,7 +43,7 @@ export default function AboutPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
 
-      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71] sm:py-16">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-8 text-[#0B2D71] md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             About {siteConfig.brandName}
@@ -59,7 +59,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16">
+      <section className="py-8 md:py-12">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-4 lg:col-span-7">
             <h2 className="font-heading text-2xl font-bold text-[#0B2D71]">
@@ -112,7 +112,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#CFE0FC] bg-[#E8F1FF] py-12">
+      <section className="border-t border-[#CFE0FC] bg-[#E8F1FF] py-8 md:py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div>
             <h2 className="font-heading text-xl font-bold text-[#0B2D71]">

@@ -30,7 +30,7 @@ export const services: ServiceItem[] = [
     heroDescription:
       "End-to-end house shifting with multi-layer protective packing, careful furniture dismantling, and reliable door-to-door delivery.",
     introduction:
-      "Moving a home requires protecting fragile glassware, heavy appliances, solid-wood furniture, and everyday family essentials. Our House Shifting team brings heavy-duty 5-ply cartons, bubble wrap, foam sheets, and stretch film, labels every box by room, and coordinates smoothly from apartment pickup to final placement in your new home.",
+      "Moving a home requires protecting fragile glassware, heavy appliances, solid-wood furniture, and everyday family essentials. Our House Shifting team brings cartons, bubble wrap, foam sheets, and stretch film, labels every box by room, and coordinates smoothly from apartment pickup to final placement in your new home.",
     features: [
       {
         title: "Multi-Layer Protective Packing",
@@ -337,8 +337,8 @@ export const services: ServiceItem[] = [
     slug: "intercity-relocation",
     name: "Intercity Shifting",
     shortTitle: "City-to-City & Domestic Moves",
-    image: "/images/service-local-intercity.png",
-    imageAlt: "Lotus Packers & Movers crew handling intercity doorstep loading and delivery",
+    image: "/images/intercity-shifting.png.jpeg",
+    imageAlt: "Lotus Packers & Movers closed-body intercity transport truck on highway",
     tagline: "Scheduled city-to-city and pan-India moves with highway-grade protection.",
     heroDescription:
       "Seamless intercity and domestic relocation connecting Chennai, Bangalore, Hyderabad, Coimbatore, Pune, Mumbai, Delhi NCR, and beyond.",
@@ -545,7 +545,7 @@ export const services: ServiceItem[] = [
     heroDescription:
       "Hire trained packers with quality materials—whether you need full-home packing, fragile-only crating, or destination unpacking.",
     introduction:
-      "Packing quality determines moving safety. Whether booked alongside transport or as a standalone service, our Packing & Unpacking team arrives with 5-ply cartons, bubble rolls, foam sheets, stretch film, and room-wise inventory labels to protect everything from delicate glassware to appliances.",
+      "Packing quality determines moving safety. Whether booked alongside transport or as a standalone service, our Packing & Unpacking team arrives with cartons, bubble rolls, foam sheets, stretch film, and room-wise inventory labels to protect everything from delicate glassware to appliances.",
     features: [
       {
         title: "Material Matched to Every Item",

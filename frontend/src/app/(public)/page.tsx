@@ -49,7 +49,7 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Soft Ice-Blue Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] pt-8 pb-16 sm:pt-12 sm:pb-20">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] pt-6 pb-12 sm:pt-10 sm:pb-14">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0052CC] sm:text-sm">
@@ -63,7 +63,7 @@ export default function HomePage() {
               relocations. We move your world with care.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-7 hidden flex-wrap items-center gap-3 md:flex">
               <Link
                 href="#quote-form"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0052CC] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0041A3]"
@@ -118,7 +118,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Floating Quick-Quote Enquiry Form */}
-      <div className="relative z-20 mx-auto -mt-10 max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+      <div className="relative z-20 mx-auto -mt-8 max-w-7xl px-4 pb-4 sm:px-6 md:pb-6 lg:px-8">
         <EnquiryForm
           variant="bar"
           sourcePage="/"
@@ -127,7 +127,7 @@ export default function HomePage() {
       </div>
 
       {/* 3. OUR SERVICES — 6 Core Moving Solutions */}
-      <section className="bg-white py-10 sm:py-14">
+      <section className="bg-white py-6 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#0052CC]">
@@ -140,7 +140,7 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <article
                 key={service.slug}
@@ -185,7 +185,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. ABOUT US Split Band with 2x2 Trust Matrix */}
-      <section className="bg-[#E8F1FF] py-12 sm:py-16">
+      <section className="bg-[#E8F1FF] py-8 md:py-12">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border-2 border-white shadow-md">
@@ -243,7 +243,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. Bottom 3-Card Row: Locations | FAQ | Contact Us */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-white py-8 md:py-12">
         <div className="mx-auto grid max-w-7xl items-stretch gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
           {/* Card 1: Service Across India */}
           <div className="flex h-full flex-col justify-between rounded-2xl border border-[#CFE0FC] bg-white p-6 shadow-xs">
@@ -317,7 +317,7 @@ export default function HomePage() {
                 Get in Touch
               </h3>
               <p className="mt-1 text-xs text-[#0B2D71]/80">
-                Speak directly with our Chennai &amp; pan-India moving desk.
+                Get in touch with us for safe, reliable, and hassle-free packing and moving services.
               </p>
 
               <ul className="mt-4 space-y-3 text-xs text-[#0B2D71]">

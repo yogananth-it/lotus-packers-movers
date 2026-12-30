@@ -14,7 +14,7 @@ export function FinalCtaSection({
   quoteHref = "#quote-form",
 }: FinalCtaSectionProps) {
   return (
-    <section className="bg-[#0B2D71] py-14 text-white sm:py-16">
+    <section className="bg-[#0B2D71] py-10 text-white md:py-12">
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <h2 className="font-heading text-2xl font-bold sm:text-3xl">{title}</h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-[#E8F1FF] sm:text-base">{subtitle}</p>

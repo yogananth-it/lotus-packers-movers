@@ -7,93 +7,93 @@ export interface FaqItem {
 export const allFaqs: FaqItem[] = [
   {
     category: "Booking & Pricing",
-    question: "How is moving pricing calculated by packers and movers?",
+    question: "How much do packers and movers charge for house shifting?",
     answer:
-      "Relocation pricing is calculated based on shipment volume (1BHK, 2BHK, 3BHK, or individual items), distance between pickup and drop locations, packing material grade, floor or lift availability, and dedicated vs. shared carrier selection.",
+      "Packers and movers charges depend on house size, moving distance, quantity of goods, packing materials, and transportation requirements. Lotus Packers & Movers provides customized house shifting quotations for local and intercity relocation from Chennai, Bangalore, Hyderabad, and Coimbatore.",
   },
   {
     category: "Booking & Pricing",
-    question: "How do I find reliable packers and movers for a safe move?",
+    question: "How can I find reliable and affordable packers and movers near me?",
     answer:
-      "Look for transparent written estimates, multi-layer packing materials (5-ply cartons, bubble wrap, stretch film), closed-body weatherproof trucks, clear contact details, and a dedicated coordinator who tracks your move from pickup to delivery.",
+      "Choose experienced packers and movers who offer professional packing, secure transportation, transparent quotations, and timely delivery. Lotus Packers & Movers provides house shifting, office relocation, and vehicle transportation services across Chennai and other major Indian cities.",
   },
   {
     category: "City & Home Shifting",
-    question: "Which cities does Lotus Packers & Movers serve?",
+    question: "Which cities do Lotus Packers & Movers provide relocation services in?",
     answer:
-      "We have dedicated local teams in Chennai, Bangalore, Hyderabad, and Coimbatore, along with scheduled intercity and pan-India relocation routes connecting Delhi NCR, Mumbai, Pune, Ahmedabad, Kolkata, Jaipur, Kochi, and major towns.",
+      "We provide packers and movers services across Chennai, Bangalore, Hyderabad, Coimbatore, Pune, Mumbai, Delhi NCR, and other major cities, subject to service availability. Our relocation solutions include local shifting, intercity moving, household relocation, and office transportation.",
   },
   {
     category: "City & Home Shifting",
-    question: "Do you handle house shifting in Chennai, Bangalore, Hyderabad, and Coimbatore?",
+    question: "Do you provide house shifting services in Chennai, Bangalore, Hyderabad, and Coimbatore?",
     answer:
-      "Yes. Our local crews operate daily across residential neighborhoods, apartments, and gated communities in Chennai, Bangalore, Hyderabad, and Coimbatore—both for intra-city shifting and long-distance moves.",
+      "Yes. Lotus Packers & Movers offers professional house shifting services in Chennai, Bangalore, Hyderabad, and Coimbatore. We handle local home relocation, furniture packing, loading, unloading, and door-to-door household goods transportation.",
   },
   {
     category: "Booking & Pricing",
-    question: "How far in advance should I book my move?",
+    question: "How do I book packers and movers for local and intercity relocation?",
     answer:
-      "We recommend booking 4 to 7 days ahead—especially for weekends and month-end dates when slots fill quickly. Urgent local shifts can often be arranged with shorter notice depending on truck availability.",
+      "You can book Lotus Packers & Movers through our website, phone, or WhatsApp. Share your pickup location, destination, moving date, and shifting requirements to receive a customized quotation for local or intercity packers and movers services.",
   },
   {
-    category: "Booking & Pricing",
-    question: "What is included in a standard moving package?",
+    category: "City & Home Shifting",
+    question: "What is included in professional house shifting services?",
     answer:
-      "A full-service relocation package includes packing crew, 5-ply cartons and protective wraps, careful loading, closed-truck transportation, unloading at destination, and basic furniture dismantling/reassembly when specified.",
-  },
-  {
-    category: "Vehicle & Intercity",
-    question: "How long do local and intercity relocation deliveries take?",
-    answer:
-      "Most local intra-city shifts complete on the same day (5 to 8 hours). Regional southern intercity moves (such as Chennai–Bangalore or Bangalore–Hyderabad) take 1 to 2 days on dedicated trucks and 2 to 4 days on shared loads.",
+      "Our house shifting services include professional packing, furniture dismantling, appliance packing, loading, transportation, unloading, and unpacking. We use quality packing materials and protective wrapping to ensure safe household goods transportation.",
   },
   {
     category: "Vehicle & Intercity",
-    question: "Do you offer complete door-to-door relocation?",
+    question: "How long does house shifting take within a city or between cities?",
     answer:
-      "Yes. Every booking covers pickup right from your current doorstep or apartment floor and delivery directly to your destination address—no hub pickups required.",
+      "Local house shifting is generally completed within the scheduled day, depending on the quantity of goods and accessibility. Intercity packers and movers services from Chennai to Bangalore, Hyderabad, Coimbatore, and other destinations depend on distance, route, and delivery schedules.",
+  },
+  {
+    category: "Vehicle & Intercity",
+    question: "Do you provide door-to-door household shifting services across India?",
+    answer:
+      "Yes. We provide door-to-door household shifting and domestic relocation services connecting Chennai, Bangalore, Hyderabad, Coimbatore, Pune, Mumbai, Delhi NCR, and other major cities, subject to location accessibility and service availability.",
   },
   {
     category: "Packing & Office Moves",
-    question: "What packing materials do you use to prevent transit damage?",
+    question: "What packing materials are used to protect furniture, appliances, and fragile items?",
     answer:
-      "We use 5-ply corrugated boxes, bubble wrap, foam sheets, corrugated rolls, moisture-resistant stretch film, and heavy-duty tapes, plus custom edge protection for TVs, mirrors, and glass furniture.",
+      "Our professional packing services use bubble wrap, corrugated sheets, protective covers, sturdy cartons, and multi-layer packing techniques to safeguard furniture, glassware, electronics, appliances, and other household belongings during relocation.",
   },
   {
     category: "Packing & Office Moves",
-    question: "Can you handle office relocation and IT equipment shifting?",
+    question: "Do you provide office relocation and commercial shifting services?",
     answer:
-      "Yes. We move startups, corporate offices, and clinics using anti-static wraps for monitors and computers, department-wise crate labeling, modular desk dismantling, and weekend or after-hours execution.",
+      "Yes. Lotus Packers & Movers provides office relocation and commercial shifting services, including workstation dismantling, office furniture packing, IT equipment handling, loading, transportation, and unloading to support smooth business relocation.",
   },
   {
     category: "Vehicle & Intercity",
-    question: "How is car and bike shifting priced?",
+    question: "How much does car transportation and bike shifting cost between cities?",
     answer:
-      "Vehicle shifting cost depends on the vehicle category (scooter, motorcycle, hatchback, sedan, or SUV), city-to-city distance, and carrier schedule. You receive an upfront fixed quote before pickup.",
+      "Car transportation and bike shifting charges depend on vehicle type, transportation distance, pickup and delivery locations, carrier requirements, and protective packing. Contact Lotus Packers & Movers for a customized vehicle transportation quotation.",
   },
   {
     category: "Vehicle & Intercity",
-    question: "Can you shift my car or bike from Chennai to Bangalore?",
+    question: "Do you provide car transportation and bike shifting from Chennai to Bangalore and other cities?",
     answer:
-      "Yes. Chennai to Bangalore is one of our primary corridors. Cars move on hydraulic carriers with wheel chocks, and two-wheelers receive 3-layer foam/bubble wrapping with condition checklists at both ends.",
+      "Yes. We offer car transportation and bike shifting services from Chennai to Bangalore, Hyderabad, Coimbatore, Pune, Mumbai, and other destinations across India, with secure loading and protective vehicle handling.",
   },
   {
     category: "Packing & Office Moves",
-    question: "Can I book standalone packing and unpacking services?",
+    question: "Can I book packing and unpacking services without complete relocation?",
     answer:
-      "Yes. If you already arranged transport—or only need expert unpacking after arrival—you can hire our trained packing crew and materials separately.",
+      "Yes. You can hire professional packers for standalone packing and unpacking services, including furniture packing, appliance packing, fragile item protection, carton packing, and unpacking assistance without booking complete relocation.",
   },
   {
     category: "Booking & Pricing",
-    question: "Do you operate on weekends and public holidays?",
+    question: "Do you provide weekend and scheduled relocation services for homes and offices?",
     answer:
-      "Yes, we operate Monday through Sunday from 8:00 AM to 9:00 PM, including weekend home shifts and after-hours commercial moves.",
+      "Yes. We offer scheduled house shifting and office relocation services, with weekend and after-hours arrangements subject to availability. Our team coordinates packing, loading, and transportation schedules to support convenient relocation.",
   },
   {
     category: "Booking & Pricing",
-    question: "How can I get a free moving quote?",
+    question: "How can I get a free quotation for house shifting, office relocation, or vehicle transportation?",
     answer:
-      "Fill out the quick quote form on our website with your Moving From, Moving To, Moving Date, and Service type—or call/WhatsApp us directly at +91 91501 98550 for an instant estimate.",
+      "Contact Lotus Packers & Movers through our website, phone, or WhatsApp to request a moving quotation. Share your pickup city, destination, moving date, house size, or vehicle details to receive a customized quotation for packers and movers services.",
   },
 ];
 

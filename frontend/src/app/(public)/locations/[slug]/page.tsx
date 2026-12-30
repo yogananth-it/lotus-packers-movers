@@ -52,12 +52,12 @@ export default async function LocationDetailPage({
       />
 
       {/* 1. Hero section */}
-      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-12 text-[#0B2D71] sm:py-16">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-8 text-[#0B2D71] md:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#CFE0FC] bg-white px-3 py-1 text-xs font-semibold text-[#0052CC]">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              {loc.city}, {loc.state}
+              {loc.city === loc.state ? loc.city : `${loc.city}, ${loc.state}`}
             </div>
             <h1 className="mt-3 font-heading text-3xl font-extrabold sm:text-4xl lg:text-5xl">
               Packers and Movers in {loc.city}
@@ -97,7 +97,7 @@ export default async function LocationDetailPage({
       </div>
 
       {/* 3. Packers & Movers in [Location] */}
-      <section className="py-12 sm:py-14">
+      <section className="py-8 md:py-10">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-4 lg:col-span-7">
             <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
@@ -133,7 +133,7 @@ export default async function LocationDetailPage({
       </section>
 
       {/* 4. Services available */}
-      <section className="bg-[#E8F1FF] py-12 sm:py-14">
+      <section className="bg-[#E8F1FF] py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Moving Services Available in {loc.city}
@@ -141,7 +141,7 @@ export default async function LocationDetailPage({
           <p className="mt-2 text-sm text-[#0B2D71]/80">
             Select any service below to explore full packing specs and checklists.
           </p>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
               <Link
                 key={s.slug}
@@ -162,7 +162,7 @@ export default async function LocationDetailPage({
       </section>
 
       {/* 5. Areas covered */}
-      <section className="py-12 sm:py-14">
+      <section className="py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Areas Covered in {loc.city}
@@ -186,7 +186,7 @@ export default async function LocationDetailPage({
       </section>
 
       {/* 6. Why choose Lotus */}
-      <section className="bg-[#E8F1FF] py-12 sm:py-14">
+      <section className="bg-[#E8F1FF] py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Why Choose Lotus Packers &amp; Movers in {loc.city}
@@ -212,7 +212,7 @@ export default async function LocationDetailPage({
       </section>
 
       {/* 7. Moving process */}
-      <section className="py-12 sm:py-14">
+      <section className="py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             How Relocation Works in {loc.city}
@@ -234,7 +234,7 @@ export default async function LocationDetailPage({
       </section>
 
       {/* 8. FAQs */}
-      <section className="bg-[#E8F1FF] py-12 sm:py-14">
+      <section className="bg-[#E8F1FF] py-8 md:py-10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             {loc.city} Moving FAQs

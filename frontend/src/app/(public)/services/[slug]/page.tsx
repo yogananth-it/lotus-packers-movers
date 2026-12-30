@@ -56,7 +56,7 @@ export default async function ServiceDetailPage({
       />
 
       {/* 3. Hero section */}
-      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-12 text-[#0B2D71] sm:py-16">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-8 text-[#0B2D71] md:py-12">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#CFE0FC] bg-white px-3 py-1 text-xs font-semibold text-[#0052CC]">
@@ -114,7 +114,7 @@ export default async function ServiceDetailPage({
       </div>
 
       {/* 5. Service introduction */}
-      <section className="py-12 sm:py-14">
+      <section className="py-8 md:py-10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             About Our {service.name} Service
@@ -124,7 +124,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* 6. Service features */}
-      <section className="bg-[#E8F1FF] py-12 sm:py-14">
+      <section className="bg-[#E8F1FF] py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Key Service Features
@@ -147,7 +147,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* 7. Moving process */}
-      <section className="py-12 sm:py-14">
+      <section className="py-8 md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             Our {service.name} Process
@@ -169,7 +169,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* 8. Why Lotus & 9. Service benefits */}
-      <section className="bg-[#E8F1FF] py-12 sm:py-14">
+      <section className="bg-[#E8F1FF] py-8 md:py-10">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="rounded-2xl border border-[#CFE0FC] bg-white p-6 sm:p-7">
             <h2 className="font-heading text-xl font-bold text-[#0B2D71] sm:text-2xl">
@@ -208,7 +208,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* 10. FAQs */}
-      <section className="py-12 sm:py-14">
+      <section className="py-8 md:py-10">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-[#0B2D71] sm:text-3xl">
             {service.name} FAQs
@@ -220,7 +220,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Internal links to related services and locations */}
-      <section className="border-t border-[#CFE0FC] bg-[#E8F1FF] py-12">
+      <section className="border-t border-[#CFE0FC] bg-[#E8F1FF] py-8 md:py-10">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <h2 className="font-heading text-lg font-bold text-[#0B2D71]">Related Services</h2>

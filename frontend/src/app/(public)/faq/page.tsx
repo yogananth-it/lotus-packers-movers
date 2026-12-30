@@ -23,7 +23,7 @@ export default function FaqPage() {
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
 
-      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-14 text-[#0B2D71]">
+      <section className="bg-gradient-to-br from-[#E8F1FF] via-[#F4F8FF] to-[#FFFFFF] py-8 text-[#0B2D71] md:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-wider text-[#0052CC]">
             Relocation Guide
@@ -38,7 +38,7 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16">
+      <section className="py-8 md:py-12">
         <div className="mx-auto max-w-4xl space-y-10 px-4 sm:px-6 lg:px-8">
           {categories.map((category) => {
             const items = allFaqs.filter((f) => f.category === category);
