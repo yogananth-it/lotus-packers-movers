@@ -1,6 +1,8 @@
 ﻿"use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Menu, RefreshCw, X } from "lucide-react";
+import { LotusLogo } from "@/components/ui/LotusLogo";
 
 type LeadStatus = "Booked" | "Completed" | "Payment Received" | "Cancelled";
 
@@ -33,6 +35,16 @@ interface CrmUser {
   role: string;
   has_access: boolean;
   created_at?: string;
+}
+
+interface CrmActor {
+  authenticated: boolean;
+  authMethod: "supabase" | "admin_password";
+  id: string | null;
+  name: string;
+  email: string;
+  role: string;
+  isAdmin: boolean;
 }
 
 function getIstParts(iso?: string): {
@@ -86,13 +98,22 @@ function getStatusBadgeClasses(status: string | null): string {
 }
 
 export default function AdminDashboardPage() {
-  const [password, setPassword] = useState("");
+  const [loginMode, setLoginMode] = useState<"email" | "passcode">("email");
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [adminPasscode, setAdminPasscode] = useState("");
+
+  const [checkingSession, setCheckingSession] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
+  const [currentActor, setCurrentActor] = useState<CrmActor | null>(null);
   const [activeTab, setActiveTab] = useState<"leads" | "users">("leads");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
 
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [users, setUsers] = useState<CrmUser[]>([]);
   const [usersError, setUsersError] = useState("");
+  const [inviteNotice, setInviteNotice] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -119,44 +140,146 @@ export default function AdminDashboardPage() {
   const [editUserEmail, setEditUserEmail] = useState("");
   const [editUserRole, setEditUserRole] = useState("");
 
-  async function fetchAllData(passToUse = password) {
+  const isAdmin = Boolean(
+    currentActor?.isAdmin || currentActor?.role?.trim().toLowerCase() === "admin"
+  );
+
+  const buildAuthHeaders = useCallback(
+    (extra?: Record<string, string>, passcodeOverride?: string): Record<string, string> => {
+      const headers: Record<string, string> = { ...(extra || {}) };
+      const pass = passcodeOverride ?? adminPasscode;
+      if (pass) {
+        headers["x-admin-password"] = pass;
+      }
+      return headers;
+    },
+    [adminPasscode]
+  );
+
+  const fetchAllData = useCallback(
+    async (passcodeOverride?: string) => {
+      setLoading(true);
+      setError("");
+      setUsersError("");
+      try {
+        const headers = buildAuthHeaders(undefined, passcodeOverride);
+        const [enqRes, usersRes] = await Promise.all([
+          fetch("/api/admin/enquiries", { headers }),
+          fetch("/api/admin/users", { headers }),
+        ]);
+
+        const enqData = await enqRes.json().catch(() => ({}));
+        if (!enqRes.ok) {
+          setError(enqData.error || "Session expired or access denied.");
+          setAuthenticated(false);
+          setCurrentActor(null);
+          return;
+        }
+
+        setEnquiries(enqData.enquiries || []);
+        if (enqData.actor) {
+          setCurrentActor(enqData.actor);
+        }
+        setAuthenticated(true);
+
+        const usersData = await usersRes.json().catch(() => ({}));
+        if (usersRes.ok) {
+          setUsers(usersData.users || []);
+        } else {
+          setUsers([]);
+          setUsersError(usersData.error || "Unable to load CRM users.");
+        }
+      } catch {
+        setError("Network error while connecting to CRM backend");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [buildAuthHeaders]
+  );
+
+  useEffect(() => {
+    let active = true;
+    async function restoreSession() {
+      try {
+        const res = await fetch("/api/admin/me");
+        const data = await res.json().catch(() => ({}));
+        if (!active) return;
+
+        if (res.ok && data.authenticated && data.actor) {
+          setCurrentActor(data.actor);
+          setAuthenticated(true);
+          await fetchAllData();
+        } else if (res.status === 403 && data.error) {
+          setError(data.error);
+          await fetch("/api/admin/logout", { method: "POST" });
+        }
+      } catch {
+        // Stay on login screen
+      } finally {
+        if (active) setCheckingSession(false);
+      }
+    }
+    restoreSession();
+    return () => {
+      active = false;
+    };
+  }, [fetchAllData]);
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => document.removeEventListener("mousedown", handleOutsideClick);
+  }, []);
+
+  async function handleLoginSubmit(e: FormEvent) {
+    e.preventDefault();
     setLoading(true);
     setError("");
-    setUsersError("");
     try {
-      const [enqRes, usersRes] = await Promise.all([
-        fetch("/api/admin/enquiries", {
-          headers: { "x-admin-password": passToUse },
-        }),
-        fetch("/api/admin/users", {
-          headers: { "x-admin-password": passToUse },
-        }),
-      ]);
+      const payload =
+        loginMode === "email"
+          ? { email: loginEmail, password: loginPassword }
+          : { mode: "passcode", password: adminPasscode };
 
-      const enqData = await enqRes.json();
-      if (!enqRes.ok) {
-        setError(enqData.error || "Login failed");
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setError(data.error || "Login failed");
         setAuthenticated(false);
         return;
       }
 
-      setEnquiries(enqData.enquiries || []);
-      setAuthenticated(true);
-
-      const usersData = await usersRes.json().catch(() => ({}));
-      if (usersRes.ok) {
-        setUsers(usersData.users || []);
-      } else {
-        setUsers([]);
-        setUsersError(
-          usersData.error || "Unable to load CRM users table."
-        );
+      if (data.actor) {
+        setCurrentActor(data.actor);
       }
+      setAuthenticated(true);
+      await fetchAllData(loginMode === "passcode" ? adminPasscode : "");
     } catch {
-      setError("Network error while connecting to CRM backend");
+      setError("Network error during login");
     } finally {
       setLoading(false);
     }
+  }
+
+  async function handleLogout() {
+    setMenuOpen(false);
+    await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+    setAuthenticated(false);
+    setCurrentActor(null);
+    setLoginPassword("");
+    setAdminPasscode("");
+    setEnquiries([]);
+    setUsers([]);
   }
 
   async function handleLeadUpdate(
@@ -167,13 +290,10 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch("/api/admin/enquiries", {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-password": password,
-        },
+        headers: buildAuthHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({ id, ...patch }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         alert(data.error || "Failed to update lead");
         return;
@@ -191,33 +311,31 @@ export default function AdminDashboardPage() {
   }
 
   async function handleDeleteLead(id: string) {
+    if (!isAdmin) return;
     if (!confirm("Delete this customer enquiry permanently?")) return;
     const res = await fetch("/api/admin/enquiries", {
       method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-password": password,
-      },
+      headers: buildAuthHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({ id }),
     });
+    const data = await res.json().catch(() => ({}));
     if (res.ok) {
       setEnquiries((prev) => prev.filter((item) => item.id !== id));
     } else {
-      alert("Failed to delete enquiry");
+      alert(data.error || "Failed to delete enquiry");
     }
   }
 
   async function handleCreateUser(e: FormEvent) {
     e.preventDefault();
+    if (!isAdmin) return;
     setUserSubmitting(true);
     setUsersError("");
+    setInviteNotice("");
     try {
       const res = await fetch("/api/admin/users", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-password": password,
-        },
+        headers: buildAuthHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({
           name: newUserName,
           email: newUserEmail,
@@ -225,20 +343,23 @@ export default function AdminDashboardPage() {
           has_access: newUserAccess,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setUsersError(data.error || "Failed to create CRM user");
+        setUsersError(data.error || "Failed to invite CRM user");
         return;
       }
       if (data.user) {
         setUsers((prev) => [...prev, data.user]);
       }
+      setInviteNotice(
+        data.message || `Invitation email sent to ${newUserEmail.toLowerCase()}.`
+      );
       setNewUserName("");
       setNewUserEmail("");
       setNewUserRole("Sales Executive");
       setNewUserAccess(true);
     } catch {
-      setUsersError("Network error while creating user");
+      setUsersError("Network error while inviting user");
     } finally {
       setUserSubmitting(false);
     }
@@ -248,17 +369,15 @@ export default function AdminDashboardPage() {
     id: string,
     patch: { name?: string; email?: string; role?: string; has_access?: boolean }
   ) {
+    if (!isAdmin) return;
     setUsersError("");
     try {
       const res = await fetch("/api/admin/users", {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-password": password,
-        },
+        headers: buildAuthHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({ id, ...patch }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setUsersError(data.error || "Failed to update user");
         return;
@@ -273,6 +392,7 @@ export default function AdminDashboardPage() {
   }
 
   async function handleDeleteUser(user: CrmUser) {
+    if (!isAdmin) return;
     if (!confirm(`Delete CRM user "${user.name}"? Assigned leads will become unassigned.`)) {
       return;
     }
@@ -280,13 +400,10 @@ export default function AdminDashboardPage() {
     try {
       const res = await fetch("/api/admin/users", {
         method: "DELETE",
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-password": password,
-        },
+        headers: buildAuthHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({ id: user.id }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setUsersError(data.error || "Failed to delete user");
         return;
@@ -402,34 +519,117 @@ export default function AdminDashboardPage() {
     return map;
   }, [enquiries]);
 
+  if (checkingSession) {
+    return (
+      <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
+        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8 text-sm text-slate-300">
+          Checking CRM session...
+        </div>
+      </main>
+    );
+  }
+
   if (!authenticated) {
     return (
       <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
-          <h1 className="text-2xl font-bold mb-2">Lotus Packers CRM</h1>
-          <p className="text-slate-400 text-sm mb-6">
-            Enter your admin password to manage customer leads and CRM users.
+        <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-7 sm:p-8 shadow-xl">
+          <div className="mb-5 flex justify-center">
+            <LotusLogo inverted compact />
+          </div>
+          <h1 className="text-xl font-bold text-center text-white">CRM Sign In</h1>
+          <p className="text-slate-400 text-xs text-center mt-1 mb-5">
+            Sign in with your invited CRM email &amp; password or Admin passcode.
           </p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              fetchAllData();
-            }}
-            className="space-y-4"
-          >
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Admin Password"
-              required
-              className="w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-blue-500"
-            />
-            {error && <p className="text-red-400 text-sm">{error}</p>}
+
+          <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-950 p-1 border border-slate-800 mb-5">
+            <button
+              type="button"
+              onClick={() => {
+                setLoginMode("email");
+                setError("");
+              }}
+              className={`rounded-md py-2 text-xs font-semibold transition ${
+                loginMode === "email"
+                  ? "bg-[#0052CC] text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              Email Login
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setLoginMode("passcode");
+                setError("");
+              }}
+              className={`rounded-md py-2 text-xs font-semibold transition ${
+                loginMode === "passcode"
+                  ? "bg-[#0052CC] text-white"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              Admin Passcode
+            </button>
+          </div>
+
+          <form onSubmit={handleLoginSubmit} className="space-y-4">
+            {loginMode === "email" ? (
+              <>
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                    Work Email
+                  </label>
+                  <input
+                    type="email"
+                    value={loginEmail}
+                    onChange={(e) => setLoginEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    required
+                    autoComplete="email"
+                    className="w-full px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    placeholder="Your password"
+                    required
+                    autoComplete="current-password"
+                    className="w-full px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+              </>
+            ) : (
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  Admin Passcode
+                </label>
+                <input
+                  type="password"
+                  value={adminPasscode}
+                  onChange={(e) => setAdminPasscode(e.target.value)}
+                  placeholder="Enter admin passcode"
+                  required
+                  className="w-full px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+                />
+              </div>
+            )}
+
+            {error && (
+              <p role="alert" className="text-red-400 text-xs leading-relaxed">
+                {error}
+              </p>
+            )}
+
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#0041A3] font-semibold transition disabled:opacity-50"
+              className="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#0041A3] text-sm font-semibold transition disabled:opacity-50"
             >
               {loading ? "Verifying..." : "Login to CRM"}
             </button>
@@ -442,69 +642,114 @@ export default function AdminDashboardPage() {
   return (
     <main className="min-h-screen bg-slate-950 text-white p-4 md:p-8">
       <div className="max-w-[1440px] mx-auto space-y-6">
-        {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl md:text-3xl font-bold">Lotus Packers &amp; Movers CRM</h1>
-            <p className="text-slate-400 text-sm">
-              Manage customer leads, statuses, assignments, and CRM team access.
-            </p>
+        {/* Clean Logo-Only Top Bar: Left Logo | Right Standalone Refresh Icon + Hamburger Menu */}
+        <header className="flex items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div className="shrink-0">
+            <LotusLogo inverted compact />
           </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setActiveTab("leads")}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                activeTab === "leads"
-                  ? "bg-[#0052CC] text-white"
-                  : "bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              Leads ({enquiries.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("users")}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
-                activeTab === "users"
-                  ? "bg-[#0052CC] text-white"
-                  : "bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800"
-              }`}
-            >
-              User Management ({users.length})
-            </button>
+
+          <div className="relative flex items-center gap-2 shrink-0" ref={menuRef}>
             <button
               type="button"
               onClick={() => fetchAllData()}
               disabled={loading}
-              className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium disabled:opacity-50"
+              aria-label="Refresh CRM data"
+              title="Refresh"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-200 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white disabled:opacity-50"
             >
-              {loading ? "Refreshing..." : "Refresh"}
+              <RefreshCw
+                className={`h-4 w-4 ${loading ? "animate-spin text-blue-400" : ""}`}
+                aria-hidden="true"
+              />
             </button>
+
             <button
               type="button"
-              onClick={() => {
-                setAuthenticated(false);
-                setPassword("");
-              }}
-              className="px-4 py-2 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600/30 text-sm font-medium"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-200 transition hover:border-slate-700 hover:bg-slate-800 hover:text-white"
             >
-              Logout
+              {menuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
+
+            {menuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 top-12 z-50 w-56 rounded-xl border border-slate-800 bg-slate-900 p-2 shadow-2xl"
+              >
+                {currentActor && (
+                  <div className="mb-1.5 border-b border-slate-800 px-3 py-2">
+                    <p className="truncate text-xs font-semibold text-white">
+                      {currentActor.name}
+                    </p>
+                    <p className="truncate text-[11px] text-blue-300">
+                      {currentActor.role}
+                    </p>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setActiveTab("leads");
+                    setMenuOpen(false);
+                  }}
+                  className={`flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-medium transition ${
+                    activeTab === "leads"
+                      ? "bg-[#0052CC] text-white"
+                      : "text-slate-200 hover:bg-slate-800"
+                  }`}
+                >
+                  Leads
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setActiveTab("users");
+                    setMenuOpen(false);
+                  }}
+                  className={`mt-1 flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-medium transition ${
+                    activeTab === "users"
+                      ? "bg-[#0052CC] text-white"
+                      : "text-slate-200 hover:bg-slate-800"
+                  }`}
+                >
+                  User Management
+                </button>
+
+                <div className="my-1.5 border-t border-slate-800" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={handleLogout}
+                  className="flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-medium text-red-400 transition hover:bg-red-600/20"
+                >
+                  Logout
+                </button>
+              </div>
+            )}
           </div>
-        </div>
+        </header>
 
         {usersError && (
           <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
             <strong>CRM Users Notice:</strong> {usersError}
-            {usersError.toLowerCase().includes("permission denied") && (
-              <span className="block mt-1 text-amber-300">
-                Run in Supabase SQL Editor:{" "}
-                <code className="bg-slate-900 px-1.5 py-0.5 rounded">
-                  GRANT ALL ON public.crm_users TO service_role;
-                </code>
-              </span>
-            )}
+          </div>
+        )}
+
+        {inviteNotice && (
+          <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-200">
+            {inviteNotice}
           </div>
         )}
 
@@ -729,7 +974,10 @@ export default function AdminDashboardPage() {
                           <td className="p-3.5 whitespace-nowrap text-xs text-slate-300">
                             {item.moving_date || "Flexible"}
                           </td>
-                          <td className="p-3.5 text-xs text-slate-400 max-w-[180px] truncate" title={item.message || ""}>
+                          <td
+                            className="p-3.5 text-xs text-slate-400 max-w-[180px] truncate"
+                            title={item.message || ""}
+                          >
                             {item.message || "-"}
                           </td>
                           <td className="p-3.5 whitespace-nowrap">
@@ -798,13 +1046,15 @@ export default function AdminDashboardPage() {
                             >
                               WhatsApp
                             </a>
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteLead(item.id)}
-                              className="px-2.5 py-1.5 rounded bg-red-600/20 hover:bg-red-600/40 text-red-400 text-xs font-medium"
-                            >
-                              Delete
-                            </button>
+                            {isAdmin && (
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteLead(item.id)}
+                                className="px-2.5 py-1.5 rounded bg-red-600/20 hover:bg-red-600/40 text-red-400 text-xs font-medium"
+                              >
+                                Delete
+                              </button>
+                            )}
                           </td>
                         </tr>
                       );
@@ -817,77 +1067,91 @@ export default function AdminDashboardPage() {
         ) : (
           /* User Management Tab */
           <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-4 rounded-xl border border-slate-800 bg-slate-900 p-5 h-fit">
-              <h2 className="text-lg font-bold text-white">Add CRM User</h2>
-              <p className="text-xs text-slate-400 mt-1">
-                Create team members to assign leads and manage CRM access.
-              </p>
+            {isAdmin && (
+              <div className="lg:col-span-4 rounded-xl border border-slate-800 bg-slate-900 p-5 h-fit">
+                <h2 className="text-lg font-bold text-white">Invite CRM User</h2>
+                <p className="text-xs text-slate-400 mt-1">
+                  Sends a Supabase Auth invitation email so the team member can set their password
+                  and log in.
+                </p>
 
-              <form onSubmit={handleCreateUser} className="mt-4 space-y-3.5">
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={newUserName}
-                    onChange={(e) => setNewUserName(e.target.value)}
-                    placeholder="e.g., Arjun Kumar"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
-                  />
-                </div>
+                <form onSubmit={handleCreateUser} className="mt-4 space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={newUserName}
+                      onChange={(e) => setNewUserName(e.target.value)}
+                      placeholder="e.g., Arjun Kumar"
+                      className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
 
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
-                    Email *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    value={newUserEmail}
-                    onChange={(e) => setNewUserEmail(e.target.value)}
-                    placeholder="arjun@lotuspackers.in"
-                    className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
-                  />
-                </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1">
+                      Email *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={newUserEmail}
+                      onChange={(e) => setNewUserEmail(e.target.value)}
+                      placeholder="arjun@lotuspackers.in"
+                      className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+                    />
+                  </div>
 
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">
-                    Role *
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1">
+                      Role *
+                    </label>
+                    <select
+                      value={newUserRole}
+                      onChange={(e) => setNewUserRole(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+                    >
+                      <option value="Admin">Admin</option>
+                      <option value="Sales Executive">Sales Executive</option>
+                      <option value="Coordinator">Coordinator</option>
+                    </select>
+                  </div>
+
+                  <label className="flex items-center gap-2 text-xs text-slate-300 pt-1">
+                    <input
+                      type="checkbox"
+                      checked={newUserAccess}
+                      onChange={(e) => setNewUserAccess(e.target.checked)}
+                      className="rounded border-slate-600 bg-slate-800"
+                    />
+                    Grant CRM Access
                   </label>
-                  <select
-                    value={newUserRole}
-                    onChange={(e) => setNewUserRole(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+
+                  <button
+                    type="submit"
+                    disabled={userSubmitting}
+                    className="w-full py-2.5 rounded-lg bg-[#0052CC] hover:bg-[#0041A3] text-sm font-semibold text-white transition disabled:opacity-50"
                   >
-                    <option value="Admin">Admin</option>
-                    <option value="Sales Executive">Sales Executive</option>
-                    <option value="Coordinator">Coordinator</option>
-                  </select>
+                    {userSubmitting ? "Sending Invite..." : "Invite & Create User"}
+                  </button>
+                </form>
+              </div>
+            )}
+
+            <div
+              className={`${
+                isAdmin ? "lg:col-span-8" : "lg:col-span-12"
+              } overflow-x-auto rounded-xl border border-slate-800 bg-slate-900`}
+            >
+              {!isAdmin && (
+                <div className="border-b border-slate-800 bg-slate-900/70 px-4 py-3 text-xs text-slate-400">
+                  Team directory view ({currentActor?.role}). Only Admin users can invite, edit,
+                  revoke access, or delete users.
                 </div>
+              )}
 
-                <label className="flex items-center gap-2 text-xs text-slate-300 pt-1">
-                  <input
-                    type="checkbox"
-                    checked={newUserAccess}
-                    onChange={(e) => setNewUserAccess(e.target.checked)}
-                    className="rounded border-slate-600 bg-slate-800"
-                  />
-                  Grant CRM Access (`has_access`)
-                </label>
-
-                <button
-                  type="submit"
-                  disabled={userSubmitting}
-                  className="w-full py-2.5 rounded-lg bg-[#0052CC] hover:bg-[#0041A3] text-sm font-semibold text-white transition disabled:opacity-50"
-                >
-                  {userSubmitting ? "Adding User..." : "Create User"}
-                </button>
-              </form>
-            </div>
-
-            <div className="lg:col-span-8 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
@@ -896,19 +1160,22 @@ export default function AdminDashboardPage() {
                     <th className="p-4">Role</th>
                     <th className="p-4 text-center">Assigned Leads</th>
                     <th className="p-4 text-center">CRM Access</th>
-                    <th className="p-4 text-right">Actions</th>
+                    {isAdmin && <th className="p-4 text-right">Actions</th>}
                   </tr>
                 </thead>
                 <tbody>
                   {users.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="p-8 text-center text-slate-500">
+                      <td
+                        colSpan={isAdmin ? 6 : 5}
+                        className="p-8 text-center text-slate-500"
+                      >
                         No CRM users found yet.
                       </td>
                     </tr>
                   ) : (
                     users.map((u) => {
-                      const isEditing = editingUserId === u.id;
+                      const isEditing = isAdmin && editingUserId === u.id;
                       const assignedCount = leadCountByUser.get(u.id) ?? 0;
 
                       return (
@@ -961,68 +1228,82 @@ export default function AdminDashboardPage() {
                             {assignedCount}
                           </td>
                           <td className="p-4 text-center">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleUpdateUser(u.id, { has_access: !u.has_access })
-                              }
-                              className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
-                                u.has_access
-                                  ? "bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30"
-                                  : "bg-slate-700 text-slate-300 hover:bg-slate-600"
-                              }`}
-                            >
-                              {u.has_access ? "Active" : "Revoked"}
-                            </button>
-                          </td>
-                          <td className="p-4 text-right space-x-2 whitespace-nowrap">
-                            {isEditing ? (
-                              <>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    handleUpdateUser(u.id, {
-                                      name: editUserName,
-                                      email: editUserEmail,
-                                      role: editUserRole,
-                                    })
-                                  }
-                                  className="px-2.5 py-1 rounded bg-[#0052CC] hover:bg-[#0041A3] text-xs font-semibold"
-                                >
-                                  Save
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => setEditingUserId(null)}
-                                  className="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs"
-                                >
-                                  Cancel
-                                </button>
-                              </>
+                            {isAdmin ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleUpdateUser(u.id, { has_access: !u.has_access })
+                                }
+                                className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
+                                  u.has_access
+                                    ? "bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30"
+                                    : "bg-slate-700 text-slate-300 hover:bg-slate-600"
+                                }`}
+                              >
+                                {u.has_access ? "Active" : "Revoked"}
+                              </button>
                             ) : (
-                              <>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    setEditingUserId(u.id);
-                                    setEditUserName(u.name);
-                                    setEditUserEmail(u.email);
-                                    setEditUserRole(u.role);
-                                  }}
-                                  className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium"
-                                >
-                                  Edit
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleDeleteUser(u)}
-                                  className="px-2.5 py-1 rounded bg-red-600/20 hover:bg-red-600/40 text-red-400 text-xs font-medium"
-                                >
-                                  Delete
-                                </button>
-                              </>
+                              <span
+                                className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                                  u.has_access
+                                    ? "bg-emerald-500/20 text-emerald-300"
+                                    : "bg-slate-700 text-slate-300"
+                                }`}
+                              >
+                                {u.has_access ? "Active" : "Revoked"}
+                              </span>
                             )}
                           </td>
+                          {isAdmin && (
+                            <td className="p-4 text-right space-x-2 whitespace-nowrap">
+                              {isEditing ? (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      handleUpdateUser(u.id, {
+                                        name: editUserName,
+                                        email: editUserEmail,
+                                        role: editUserRole,
+                                      })
+                                    }
+                                    className="px-2.5 py-1 rounded bg-[#0052CC] hover:bg-[#0041A3] text-xs font-semibold"
+                                  >
+                                    Save
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingUserId(null)}
+                                    className="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs"
+                                  >
+                                    Cancel
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setEditingUserId(u.id);
+                                      setEditUserName(u.name);
+                                      setEditUserEmail(u.email);
+                                      setEditUserRole(u.role);
+                                    }}
+                                    className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium"
+                                  >
+                                    Edit
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeleteUser(u)}
+                                    className="px-2.5 py-1 rounded bg-red-600/20 hover:bg-red-600/40 text-red-400 text-xs font-medium"
+                                  >
+                                    Delete
+                                  </button>
+                                </>
+                              )}
+                            </td>
+                          )}
                         </tr>
                       );
                     })

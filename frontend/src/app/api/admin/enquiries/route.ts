@@ -1,6 +1,6 @@
 ﻿import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { resolveCrmActor } from "@/lib/crmAuth";
 
 const ALLOWED_LEAD_STATUSES = [
   "Booked",
@@ -19,30 +19,13 @@ const patchEnquirySchema = z
     message: "Provide status or assigned_to to update",
   });
 
-function isAuthorized(request: Request) {
-  const authHeader = request.headers.get("x-admin-password");
-  const adminPass = process.env.ADMIN_PASSWORD;
-  return Boolean(adminPass && authHeader && authHeader === adminPass);
-}
-
-function getSupabase() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
-  if (!url || !key) return null;
-  return createClient(url, key);
-}
-
 export async function GET(request: Request) {
-  if (!isAuthorized(request)) {
-    return NextResponse.json({ error: "Invalid admin password" }, { status: 401 });
+  const auth = await resolveCrmActor(request);
+  if (!auth.ok) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
-  const supabase = getSupabase();
-  if (!supabase) {
-    return NextResponse.json({ error: "Server configuration missing" }, { status: 500 });
-  }
-
-  const { data, error } = await supabase
+  const { data, error } = await auth.supabaseAdmin
     .from("enquiries")
     .select("*")
     .order("created_at", { ascending: false });
@@ -51,17 +34,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ enquiries: data ?? [] });
+  return NextResponse.json({ enquiries: data ?? [], actor: auth.actor });
 }
 
 export async function PATCH(request: Request) {
-  if (!isAuthorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  const supabase = getSupabase();
-  if (!supabase) {
-    return NextResponse.json({ error: "Server configuration missing" }, { status: 500 });
+  const auth = await resolveCrmActor(request);
+  if (!auth.ok) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
   try {
@@ -83,7 +62,7 @@ export async function PATCH(request: Request) {
       updates.assigned_to = parsed.data.assigned_to;
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await auth.supabaseAdmin
       .from("enquiries")
       .update(updates)
       .eq("id", parsed.data.id)
@@ -101,24 +80,31 @@ export async function PATCH(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  if (!isAuthorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = await resolveCrmActor(request);
+  if (!auth.ok) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
   }
 
-  const supabase = getSupabase();
-  if (!supabase) {
-    return NextResponse.json({ error: "Server configuration missing" }, { status: 500 });
+  if (!auth.actor.isAdmin) {
+    return NextResponse.json(
+      { error: "Forbidden: Only Admin users can delete enquiries." },
+      { status: 403 }
+    );
   }
 
-  const { id } = await request.json();
-  if (!id) {
-    return NextResponse.json({ error: "Enquiry ID required" }, { status: 400 });
-  }
+  try {
+    const { id } = await request.json();
+    if (!id) {
+      return NextResponse.json({ error: "Enquiry ID required" }, { status: 400 });
+    }
 
-  const { error } = await supabase.from("enquiries").delete().eq("id", id);
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
+    const { error } = await auth.supabaseAdmin.from("enquiries").delete().eq("id", id);
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
 
-  return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true });
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
 }
