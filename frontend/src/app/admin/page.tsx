@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Menu, RefreshCw, X } from "lucide-react";
+import { Eye, EyeOff, Menu, RefreshCw, X } from "lucide-react";
 import { LotusLogo } from "@/components/ui/LotusLogo";
 
 type LeadStatus = "Booked" | "Completed" | "Payment Received" | "Cancelled";
@@ -132,6 +132,8 @@ export default function AdminDashboardPage() {
   // User Management form & inline edit state
   const [newUserName, setNewUserName] = useState("");
   const [newUserEmail, setNewUserEmail] = useState("");
+  const [newUserPassword, setNewUserPassword] = useState("");
+  const [showNewUserPassword, setShowNewUserPassword] = useState(false);
   const [newUserRole, setNewUserRole] = useState("Sales Executive");
   const [newUserAccess, setNewUserAccess] = useState(true);
   const [userSubmitting, setUserSubmitting] = useState(false);
@@ -139,6 +141,8 @@ export default function AdminDashboardPage() {
   const [editUserName, setEditUserName] = useState("");
   const [editUserEmail, setEditUserEmail] = useState("");
   const [editUserRole, setEditUserRole] = useState("");
+  const [editUserPassword, setEditUserPassword] = useState("");
+  const [showEditUserPassword, setShowEditUserPassword] = useState(false);
 
   const isAdmin = Boolean(
     currentActor?.isAdmin || currentActor?.role?.trim().toLowerCase() === "admin"
@@ -329,37 +333,48 @@ export default function AdminDashboardPage() {
   async function handleCreateUser(e: FormEvent) {
     e.preventDefault();
     if (!isAdmin) return;
-    setUserSubmitting(true);
     setUsersError("");
     setInviteNotice("");
+
+    if (newUserPassword.length < 6) {
+      setUsersError("Password must be at least 6 characters long.");
+      return;
+    }
+
+    const createdEmail = newUserEmail.trim().toLowerCase();
+    setUserSubmitting(true);
     try {
       const res = await fetch("/api/admin/users", {
         method: "POST",
         headers: buildAuthHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify({
           name: newUserName,
-          email: newUserEmail,
+          email: createdEmail,
+          password: newUserPassword,
           role: newUserRole,
           has_access: newUserAccess,
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setUsersError(data.error || "Failed to invite CRM user");
+        setUsersError(data.error || "Failed to create CRM user");
         return;
       }
       if (data.user) {
         setUsers((prev) => [...prev, data.user]);
       }
       setInviteNotice(
-        data.message || `Invitation email sent to ${newUserEmail.toLowerCase()}.`
+        data.message ||
+          `User created for ${createdEmail}. Share these login credentials with the user.`
       );
       setNewUserName("");
       setNewUserEmail("");
+      setNewUserPassword("");
+      setShowNewUserPassword(false);
       setNewUserRole("Sales Executive");
       setNewUserAccess(true);
     } catch {
-      setUsersError("Network error while inviting user");
+      setUsersError("Network error while creating user");
     } finally {
       setUserSubmitting(false);
     }
@@ -367,10 +382,23 @@ export default function AdminDashboardPage() {
 
   async function handleUpdateUser(
     id: string,
-    patch: { name?: string; email?: string; role?: string; has_access?: boolean }
+    patch: {
+      name?: string;
+      email?: string;
+      role?: string;
+      has_access?: boolean;
+      password?: string;
+    }
   ) {
     if (!isAdmin) return;
     setUsersError("");
+    setInviteNotice("");
+
+    if (patch.password !== undefined && patch.password.length < 6) {
+      setUsersError("New password must be at least 6 characters long.");
+      return;
+    }
+
     try {
       const res = await fetch("/api/admin/users", {
         method: "PATCH",
@@ -383,9 +411,24 @@ export default function AdminDashboardPage() {
         return;
       }
       setUsers((prev) =>
-        prev.map((u) => (u.id === id ? { ...u, ...(data.user || patch) } : u))
+        prev.map((u) => {
+          if (u.id !== id) return u;
+          const nextUser = { ...u, ...(data.user || {}) };
+          if (patch.name !== undefined && !data.user) nextUser.name = patch.name;
+          if (patch.email !== undefined && !data.user) nextUser.email = patch.email;
+          if (patch.role !== undefined && !data.user) nextUser.role = patch.role;
+          if (patch.has_access !== undefined && !data.user) nextUser.has_access = patch.has_access;
+          return nextUser;
+        })
       );
+      if (data.passwordUpdated && data.user?.email) {
+        setInviteNotice(
+          `Password updated for ${data.user.email}. Share the new password with the user.`
+        );
+      }
       setEditingUserId(null);
+      setEditUserPassword("");
+      setShowEditUserPassword(false);
     } catch {
       setUsersError("Network error while updating user");
     }
@@ -538,7 +581,7 @@ export default function AdminDashboardPage() {
           </div>
           <h1 className="text-xl font-bold text-center text-white">CRM Sign In</h1>
           <p className="text-slate-400 text-xs text-center mt-1 mb-5">
-            Sign in with your invited CRM email &amp; password or Admin passcode.
+            Sign in with your CRM email &amp; password or Admin passcode.
           </p>
 
           <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-950 p-1 border border-slate-800 mb-5">
@@ -1069,10 +1112,9 @@ export default function AdminDashboardPage() {
           <div className="grid gap-6 lg:grid-cols-12">
             {isAdmin && (
               <div className="lg:col-span-4 rounded-xl border border-slate-800 bg-slate-900 p-5 h-fit">
-                <h2 className="text-lg font-bold text-white">Invite CRM User</h2>
+                <h2 className="text-lg font-bold text-white">Create CRM User</h2>
                 <p className="text-xs text-slate-400 mt-1">
-                  Sends a Supabase Auth invitation email so the team member can set their password
-                  and log in.
+                  Create a CRM account with a direct password so the user can sign in right away.
                 </p>
 
                 <form onSubmit={handleCreateUser} className="mt-4 space-y-3.5">
@@ -1106,6 +1148,35 @@ export default function AdminDashboardPage() {
 
                   <div>
                     <label className="block text-xs font-medium text-slate-300 mb-1">
+                      Password *
+                    </label>
+                    <div className="relative">
+                      <input
+                        type={showNewUserPassword ? "text" : "password"}
+                        required
+                        minLength={6}
+                        value={newUserPassword}
+                        onChange={(e) => setNewUserPassword(e.target.value)}
+                        placeholder="Minimum 6 characters"
+                        className="w-full px-3 py-2 pr-10 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowNewUserPassword((prev) => !prev)}
+                        aria-label={showNewUserPassword ? "Hide password" : "Show password"}
+                        className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 hover:text-white"
+                      >
+                        {showNewUserPassword ? (
+                          <EyeOff className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <Eye className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1">
                       Role *
                     </label>
                     <select
@@ -1134,7 +1205,7 @@ export default function AdminDashboardPage() {
                     disabled={userSubmitting}
                     className="w-full py-2.5 rounded-lg bg-[#0052CC] hover:bg-[#0041A3] text-sm font-semibold text-white transition disabled:opacity-50"
                   >
-                    {userSubmitting ? "Sending Invite..." : "Invite & Create User"}
+                    {userSubmitting ? "Creating User..." : "Create User"}
                   </button>
                 </form>
               </div>
@@ -1147,8 +1218,8 @@ export default function AdminDashboardPage() {
             >
               {!isAdmin && (
                 <div className="border-b border-slate-800 bg-slate-900/70 px-4 py-3 text-xs text-slate-400">
-                  Team directory view ({currentActor?.role}). Only Admin users can invite, edit,
-                  revoke access, or delete users.
+                  Team directory view ({currentActor?.role}). Only Admin users can create, edit,
+                  reset passwords, revoke access, or delete users.
                 </div>
               )}
 
@@ -1257,7 +1328,32 @@ export default function AdminDashboardPage() {
                           {isAdmin && (
                             <td className="p-4 text-right space-x-2 whitespace-nowrap">
                               {isEditing ? (
-                                <>
+                                <div className="inline-flex flex-wrap items-center justify-end gap-2">
+                                  <div className="relative">
+                                    <input
+                                      type={showEditUserPassword ? "text" : "password"}
+                                      value={editUserPassword}
+                                      onChange={(e) => setEditUserPassword(e.target.value)}
+                                      placeholder="New password (optional)"
+                                      className="w-44 px-2.5 py-1 pr-8 rounded bg-slate-800 border border-slate-600 text-xs text-white"
+                                    />
+                                    <button
+                                      type="button"
+                                      onClick={() => setShowEditUserPassword((prev) => !prev)}
+                                      aria-label={
+                                        showEditUserPassword
+                                          ? "Hide new password"
+                                          : "Show new password"
+                                      }
+                                      className="absolute inset-y-0 right-0 flex items-center px-2 text-slate-400 hover:text-white"
+                                    >
+                                      {showEditUserPassword ? (
+                                        <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                                      ) : (
+                                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                                      )}
+                                    </button>
+                                  </div>
                                   <button
                                     type="button"
                                     onClick={() =>
@@ -1265,6 +1361,9 @@ export default function AdminDashboardPage() {
                                         name: editUserName,
                                         email: editUserEmail,
                                         role: editUserRole,
+                                        ...(editUserPassword.trim()
+                                          ? { password: editUserPassword }
+                                          : {}),
                                       })
                                     }
                                     className="px-2.5 py-1 rounded bg-[#0052CC] hover:bg-[#0041A3] text-xs font-semibold"
@@ -1273,12 +1372,16 @@ export default function AdminDashboardPage() {
                                   </button>
                                   <button
                                     type="button"
-                                    onClick={() => setEditingUserId(null)}
+                                    onClick={() => {
+                                      setEditingUserId(null);
+                                      setEditUserPassword("");
+                                      setShowEditUserPassword(false);
+                                    }}
                                     className="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs"
                                   >
                                     Cancel
                                   </button>
-                                </>
+                                </div>
                               ) : (
                                 <>
                                   <button
@@ -1288,6 +1391,8 @@ export default function AdminDashboardPage() {
                                       setEditUserName(u.name);
                                       setEditUserEmail(u.email);
                                       setEditUserRole(u.role);
+                                      setEditUserPassword("");
+                                      setShowEditUserPassword(false);
                                     }}
                                     className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium"
                                   >
